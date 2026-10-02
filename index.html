@@ -21,7 +21,7 @@
    version.txt（キャッシュしない小さなファイル）と見比べて、古ければ最新を取り直す。
    入場の白幕が出ている間に済むので画面のちらつきにはならない。 */
 (function () {
-  var V = '20260916d'; /* ← 中身を更新したら version.txt と一緒にここも変える */
+  var V = '20261003a'; /* ← 中身を更新したら version.txt と一緒にここも変える */
   /* 取り直した直後のURLは綺麗に戻す（表示だけ。取得済みの中身はそのまま） */
   if (/[?&]v=/.test(location.search)) {
     try { history.replaceState(null, '', location.pathname); } catch (_) {}
@@ -1854,8 +1854,8 @@ phase ...... hold</div>
 
     <a class="link primary" href="/themes/"><span class="idx">08</span> WHY3K THEMES <span class="lead"></span><span class="mk">→</span></a>
 
-    <!-- TODO: note のURL（公開されたら href を差し替えて class="link soon" → class="link"、SOON → → に） -->
-    <a class="link soon" href="#" aria-disabled="true"><span class="idx">09</span> note <span class="lead"></span><span class="mk">SOON</span></a>
+    <!-- note（2026-10-03 初投稿で公開） -->
+    <a class="link" href="https://note.com/why_3_k"><span class="idx">09</span> note <span class="lead"></span><span class="mk">→</span></a>
 
     <!-- TOOLS（紹介ページ稼働中・配布は準備中） -->
     <a class="link primary" href="/tools/"><span class="idx">10</span> ABLETON → FL <span class="lead"></span><span class="mk">→</span></a>
@@ -1879,7 +1879,7 @@ phase ...... hold</div>
       <div class="p-row"><span class="p-key">field</span><span class="p-val">glitch / idm / hyperpop / botanical dubstep</span></div>
       <div class="p-row"><span class="p-key">output</span><span class="p-val">music / plugins</span></div>
       <div class="p-row"><span class="p-key">contact</span><span class="p-val"><a id="pmail" href="#" rel="nofollow">…</a></span></div>
-      <div class="p-row"><span class="p-key">archive</span><span class="p-val">note <span class="soonmk">soon</span></span></div>
+      <div class="p-row"><span class="p-key">archive</span><span class="p-val"><a href="https://note.com/why_3_k">note</a></span></div>
     </div>
   </div>
 </section>
