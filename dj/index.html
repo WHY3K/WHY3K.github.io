@@ -1,0 +1,4576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DJのつなぎ方 — CDJ・ミキサー・ターンテーブル</title>
+<meta name="description" content="CDJ・ミキサー・ターンテーブルの端子、機材とrekordbox・Seratoのちがい、8通りのつなぎ方を写真と図で。Built by WHY3K（非公式ガイド）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   DESIGN TOKENS — Quiet Architectural Editorial
+   ========================================================================== */
+:root {
+  /* Core Palette: Warm off-white, near-black ink, one muted sage-gray surface */
+  --bg: #F1F2ED;
+  --bg-soft: #E7E8E2;
+  --bg-paper: #F8F8F5;
+  --sage: #7E7F79;
+  --sage-deep: #6E706A;
+  --ink: #161A14;
+  --ink-sub: #5A5E57;
+  --ink-muted: #888C84;
+  --ink-on-sage: #F1F2ED;
+  --ink-on-sage-sub: rgba(241, 242, 237, 0.78);
+
+  /* Hairlines */
+  --rule: rgba(22, 26, 20, 0.14);
+  --rule-strong: rgba(22, 26, 20, 0.42);
+  --rule-on-sage: rgba(241, 242, 237, 0.28);
+
+  /* Muted Mineral Ink Colors (for wiring overlays only — zero neon, zero glow) */
+  --sig-music: #366858;
+  --sig-audio: #3A5A78;
+  --sig-control: #684E6E;
+  --sig-tone: #9E5E38;
+  --sig-lan: #3F6870;
+  --sig-gnd: #7E7F79;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --max-w: 1320px;
+  --gutter: clamp(20px, 4.5vw, 64px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 300 14.5px/1.9 "Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  letter-spacing: 0.03em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+.geo {
+  font-family: "Jost", "Noto Sans JP", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+sup.cnt {
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  font-size: 0.48em;
+  vertical-align: super;
+  margin-left: 0.18em;
+  letter-spacing: 0;
+  opacity: 0.72;
+}
+
+/* Fine elongated arrow */
+.long-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: inherit;
+}
+
+.long-arrow svg {
+  width: 44px;
+  height: 11px;
+  flex: none;
+  transition: transform 0.45s var(--ease);
+}
+
+.long-arrow:hover svg,
+a:hover .long-arrow svg,
+button:hover .long-arrow svg {
+  transform: translateX(7px);
+}
+
+/* Quiet scroll reveal */
+.sr {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+
+.sr.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sr-d1 { transition-delay: 0.08s; }
+.sr-d2 { transition-delay: 0.16s; }
+.sr-d3 { transition-delay: 0.24s; }
+
+/* ==========================================================================
+   MINIMAL TOP NAVIGATION BAR
+   ========================================================================== */
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 64px;
+  padding: 0 var(--gutter);
+  color: var(--ink-on-sage);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.site-nav.is-scrolled {
+  background: rgba(241, 242, 237, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink);
+  border-bottom-color: var(--rule);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.brand-models {
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  opacity: 0.72;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.6vw, 34px);
+}
+
+.nav-links a {
+  position: relative;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.38s var(--ease);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ==========================================================================
+   HERO — FULL-BLEED SAGE STAGE + GIANT THIN TITLE
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: min(94vh, 880px);
+  background: var(--sage);
+  color: var(--ink-on-sage);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 96px var(--gutter) 32px;
+}
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 64px clamp(20px, 5vw, 72px) 96px clamp(20px, 28vw, 420px);
+  opacity: 0;
+  transition: opacity 1.35s var(--ease);
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+}
+
+.hero-slide img {
+  display: block;
+  width: min(820px, 86%);
+  max-height: 76vh;
+  height: auto;
+  object-fit: contain;
+  transform: scale(1.03);
+  transition: transform 6.5s var(--ease);
+  filter: drop-shadow(0 28px 34px rgba(18, 22, 16, 0.24));
+}
+
+.hero-slide.is-active img {
+  transform: scale(1);
+}
+
+/* Soft edge veil on left so giant thin title stays effortlessly legible */
+.hero-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(126, 127, 121, 0.86) 0%,
+    rgba(126, 127, 121, 0.56) 38%,
+    rgba(126, 127, 121, 0.04) 70%,
+    rgba(126, 127, 121, 0) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 4;
+  max-width: var(--max-w);
+  width: 100%;
+  margin: auto auto 0;
+  padding-bottom: 44px;
+}
+
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--ink-on-sage-sub);
+  margin: 0 0 22px;
+}
+
+.hero-kicker-line {
+  width: 34px;
+  height: 1px;
+  background: var(--ink-on-sage-sub);
+}
+
+.hero h1 {
+  margin: 0 0 26px;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 300;
+  font-size: clamp(42px, 6.8vw, 96px);
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  color: var(--ink-on-sage);
+}
+
+.hero-lead {
+  max-width: 440px;
+  margin: 0 0 36px;
+  font-size: clamp(13.5px, 1.25vw, 15px);
+  font-weight: 300;
+  line-height: 1.95;
+  color: var(--ink-on-sage-sub);
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-on-sage);
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  transition: border-color 0.3s;
+}
+
+.hero-cta:hover {
+  border-bottom-color: var(--ink-on-sage);
+}
+
+.hero-foot {
+  position: relative;
+  z-index: 4;
+  max-width: var(--max-w);
+  width: 100%;
+  margin: 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule-on-sage);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  font-size: 12.5px;
+  color: var(--ink-on-sage-sub);
+}
+
+.hero-meta-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.hero-slide-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.hero-slide-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 0;
+  font-family: "Jost", sans-serif;
+  font-size: 12.5px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--ink-on-sage-sub);
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.hero-slide-btn.is-active,
+.hero-slide-btn:hover {
+  color: var(--ink-on-sage);
+  border-bottom-color: var(--ink-on-sage);
+}
+
+/* ==========================================================================
+   SHARED SECTION RHYTHM (WIDE BREATHING SPACE)
+   ========================================================================== */
+.sec {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(80px, 10vw, 152px) var(--gutter);
+}
+
+.sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: 24px 48px;
+  align-items: end;
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: clamp(44px, 6vw, 84px);
+}
+
+.sec-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
+}
+
+.sec-eyebrow i {
+  font-style: normal;
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.sec-title {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(28px, 3.6vw, 48px);
+  line-height: 1.22;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.sec-desc {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.95;
+  color: var(--ink-sub);
+}
+
+/* ==========================================================================
+   CHAPTER 01 — ASYMMETRIC EDITORIAL GEAR GALLERY ("DJブースって何がある？")
+   ========================================================================== */
+.gear-editorial {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 96px) clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.gear-item {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Intentional asymmetric stagger on right column */
+.gear-item:nth-child(2n) {
+  margin-top: clamp(56px, 8vw, 128px);
+}
+
+.gear-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-soft);
+  display: grid;
+  place-items: center;
+  padding: clamp(26px, 4.2vw, 56px);
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+}
+
+.gear-frame.is-sage {
+  background: var(--sage);
+}
+
+.gear-frame img {
+  display: block;
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  transition: transform 0.85s var(--ease);
+  filter: drop-shadow(0 18px 24px rgba(22, 26, 20, 0.14));
+}
+
+.gear-frame.is-sage img {
+  filter: drop-shadow(0 22px 28px rgba(16, 20, 14, 0.28));
+}
+
+.gear-item:hover .gear-frame img {
+  transform: scale(1.045);
+}
+
+.gear-no {
+  position: absolute;
+  top: 18px;
+  left: 22px;
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.gear-frame.is-sage .gear-no {
+  color: var(--ink-on-sage-sub);
+}
+
+.gear-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 12px;
+}
+
+.gear-top-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.gear-name {
+  margin: 0;
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.gear-role {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.gear-text {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--ink-sub);
+}
+
+.gear-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-top: 6px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   FULL-BLEED HORIZONTAL DRIFT GALLERY (Quiet Product Strip)
+   ========================================================================== */
+.strip-band {
+  width: 100%;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-soft);
+  padding: clamp(36px, 5vw, 60px) 0;
+  overflow: hidden;
+}
+
+.strip-head {
+  max-width: var(--max-w);
+  margin: 0 auto 24px;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: quietDrift 52s linear infinite;
+}
+
+.strip-band:hover .marquee {
+  animation-play-state: paused;
+}
+
+@keyframes quietDrift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.marquee-group {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.strip-card {
+  width: clamp(220px, 22vw, 300px);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.strip-thumb {
+  width: 100%;
+  height: clamp(165px, 16.5vw, 225px);
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  overflow: hidden;
+}
+
+.strip-thumb.is-sage {
+  background: var(--sage);
+}
+
+.strip-thumb img {
+  max-width: 86%;
+  max-height: 86%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.strip-cap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-sub);
+}
+
+.strip-cap span:first-child {
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   CHAPTER 02 — SOUND FLOW (Minimal Architectural Flow Diagram)
+   ========================================================================== */
+.flow-section {
+  background: var(--bg);
+}
+
+.flow-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-bottom: 32px;
+}
+
+.flow-explain {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--ink-sub);
+  max-width: 560px;
+}
+
+.flow-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.flow-tab {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 8px 2px 10px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.flow-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform 0.35s var(--ease);
+}
+
+.flow-tab:hover {
+  color: var(--ink);
+}
+
+.flow-tab[aria-pressed="true"] {
+  color: var(--ink);
+}
+
+.flow-tab[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+.flow-canvas {
+  width: 100%;
+  background: var(--bg-paper);
+  border: 1px solid var(--rule);
+  padding: clamp(20px, 3vw, 40px);
+}
+
+.flow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.flow-mobile-note {
+  display: none;
+}
+
+/* Quiet architectural flow animations */
+@keyframes quietDash {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes quietRipple {
+  0% { transform: scale(0.88); opacity: 0.72; }
+  100% { transform: scale(1.24); opacity: 0; }
+}
+
+@keyframes quietMeterA {
+  0%, 100% { transform: scaleY(0.32); }
+  40% { transform: scaleY(0.92); }
+  75% { transform: scaleY(0.55); }
+}
+
+@keyframes quietMeterB {
+  0%, 100% { transform: scaleY(0.7); }
+  35% { transform: scaleY(0.38); }
+  70% { transform: scaleY(0.96); }
+}
+
+.fl-line {
+  stroke-dasharray: 6 14;
+  animation: quietDash 1.7s linear infinite;
+}
+
+.fl-line-out {
+  stroke-dasharray: 8 12;
+  animation: quietDash 1.3s linear infinite;
+}
+
+.fl-wave {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: quietRipple 2.2s ease-out infinite;
+}
+.fl-wave.w2 { animation-delay: 0.72s; }
+.fl-wave.w3 { animation-delay: 1.44s; }
+
+.fl-meter-l {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: quietMeterA 1.5s ease-in-out infinite;
+}
+
+.fl-meter-r {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: quietMeterB 1.4s ease-in-out infinite;
+}
+
+.fl-knob {
+  transition: transform 0.45s var(--ease);
+}
+
+.flow-svg[data-mix="left"] .fl-r,
+.flow-svg[data-mix="left"] .fl-meter-r {
+  opacity: 0.14;
+  animation-play-state: paused;
+}
+.flow-svg[data-mix="left"] .fl-knob {
+  transform: translateX(-20px);
+}
+
+.flow-svg[data-mix="right"] .fl-l,
+.flow-svg[data-mix="right"] .fl-meter-l {
+  opacity: 0.14;
+  animation-play-state: paused;
+}
+.flow-svg[data-mix="right"] .fl-knob {
+  transform: translateX(20px);
+}
+
+/* ==========================================================================
+   CHAPTER 03 — 8 WIRING PATTERNS (QUIET INDEX + FIXED BAR + DIAGRAM STAGE)
+   ========================================================================== */
+.wiring-sec {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 136px) var(--gutter) clamp(80px, 10vw, 144px);
+}
+
+/* Quiet 4-column typographic index (NO shadow cards, NO colored badges) */
+.pick {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px clamp(20px, 3vw, 38px);
+  margin-bottom: clamp(44px, 5vw, 68px);
+}
+
+.grp {
+  display: flex;
+  flex-direction: column;
+}
+
+.grp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule-strong);
+  margin-bottom: 4px;
+}
+
+.grp h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.grp-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pk {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 2px 10px;
+  align-items: baseline;
+  width: 100%;
+  padding: 13px 6px 13px 0;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  transition: padding-left 0.3s var(--ease), border-color 0.25s, color 0.25s;
+}
+
+.pk::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--ink);
+  transform: scaleY(0);
+  transition: transform 0.3s var(--ease);
+}
+
+.pk:hover {
+  padding-left: 10px;
+  border-bottom-color: var(--rule-strong);
+}
+
+.pk:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.pk[aria-pressed="true"] {
+  padding-left: 12px;
+  border-bottom-color: var(--ink);
+}
+
+.pk[aria-pressed="true"]::before {
+  transform: scaleY(1);
+}
+
+.pk .n {
+  grid-row: span 2;
+  font-family: "Jost", sans-serif;
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  align-self: center;
+}
+
+.pk[aria-pressed="true"] .n {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.pk .t {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pk[aria-pressed="true"] .t {
+  font-weight: 500;
+}
+
+.pk .r {
+  font-size: 11.5px;
+  font-weight: 300;
+  line-height: 1.35;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   STAGE SHELL — STRICTLY LOCKED ← → BAR + DIAGRAM + SPEC COLUMN
+   ========================================================================== */
+.stage {
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+/* FIXED-POSITION CONTROL BAR:
+   Height & column widths are strictly fixed so ← and → NEVER move across clicks. */
+.bar {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 16px;
+  height: 76px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.nav-btn {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.nav-btn svg {
+  width: 24px;
+  height: 12px;
+  transition: transform 0.3s var(--ease);
+}
+
+.nav-btn:hover {
+  border-color: var(--ink);
+  background: var(--bg-soft);
+}
+
+#prev:hover svg { transform: translateX(-4px); }
+#next:hover svg { transform: translateX(4px); }
+
+.nav-btn:active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.nav-btn:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.bar-mid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 0;
+  height: 100%;
+}
+
+.bar-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.bar-pos {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: "Jost", sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--ink);
+  white-space: nowrap;
+  flex: none;
+}
+
+.bar-pos i {
+  font-style: normal;
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+
+.bar-pos.is-intro {
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink-sub);
+  gap: 7px;
+}
+
+.bar-pos.is-intro i {
+  font-family: "Jost", sans-serif;
+  font-size: 12.5px;
+}
+
+.bar-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--rule-strong);
+  align-self: center;
+  flex: none;
+}
+
+.bar-cat {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  flex: none;
+}
+
+.bar-cat[hidden] {
+  display: none;
+}
+
+.bar-ttl {
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Minimal hairline progress segments */
+.steps-rail {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
+
+.step-seg {
+  height: 2px;
+  width: 12px;
+  border: none;
+  padding: 6px 0;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.step-seg::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  background: var(--rule-strong);
+  transition: background 0.25s, height 0.25s;
+}
+
+.step-seg.intro-seg {
+  width: 8px;
+}
+
+.step-seg:hover::after {
+  background: var(--ink);
+}
+
+.step-seg.active {
+  width: 26px;
+}
+
+.step-seg.active::after {
+  height: 2.5px;
+  background: var(--ink);
+}
+
+.steps-gap {
+  width: 8px;
+}
+
+/* ==========================================================================
+   VIEWER BODY — DIAGRAM PAPER + QUIET EDITORIAL INSPECTOR
+   ========================================================================== */
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  gap: clamp(24px, 3.6vw, 52px);
+  padding: clamp(24px, 3vw, 40px) 0 clamp(32px, 4vw, 48px);
+  min-height: 620px;
+  align-items: start;
+}
+
+/* Diagram Column */
+.fig-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.fig-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fig-route {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--ink);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fig-route-label {
+  font-family: "Jost", "Noto Sans JP", sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.fig-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: none;
+}
+
+.fig-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: none;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-sub);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  flex: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.fig-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.fig-btn:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.fig-btn[hidden],
+.when-box[hidden] {
+  display: none;
+}
+
+.fig-canvas {
+  background: var(--bg-paper);
+  border: 1px solid var(--rule);
+  padding: 6px;
+}
+
+.fig-wrap {
+  position: relative;
+  width: 100%;
+  background: var(--bg-paper);
+}
+
+.fig-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.fig-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: auto;
+}
+
+.fig-wrap.is-swap img {
+  animation: quietFade 0.36s var(--ease);
+}
+
+@keyframes quietFade {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+/* Quiet Wiring Overlay Animations (NO neon, NO blur, fine architectural lines) */
+@keyframes drawWire {
+  from { stroke-dashoffset: var(--len); }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes wireDashFwd {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -64; }
+}
+
+@keyframes wireDashRev {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 64; }
+}
+
+@keyframes nodeAppear {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes calmPulse {
+  0% { transform: scale(0.95); opacity: 0.72; }
+  80% { transform: scale(1.38); opacity: 0; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+.wire-group {
+  transition: opacity 0.28s var(--ease);
+  cursor: pointer;
+}
+
+.wire-group.is-dim {
+  opacity: 0.14;
+}
+
+.wire-group.is-focus {
+  opacity: 1;
+}
+
+.wire-draw {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: drawWire var(--dur, 0.56s) var(--ease) var(--delay, 0s) forwards;
+}
+
+.wire-flow-fwd {
+  stroke-dasharray: 10 54;
+  opacity: 0;
+  animation:
+    fadeSig 0.3s ease var(--flow-delay, 0.5s) forwards,
+    wireDashFwd 2.1s linear infinite;
+}
+
+.wire-flow-rev {
+  stroke-dasharray: 10 54;
+  opacity: 0;
+  animation:
+    fadeSig 0.3s ease var(--flow-delay, 0.5s) forwards,
+    wireDashRev 2.1s linear infinite;
+}
+
+@keyframes fadeSig {
+  from { opacity: 0; }
+  to { opacity: 0.88; }
+}
+
+.wire-focus-track {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.wire-group.is-focus .wire-focus-track {
+  opacity: 0.26;
+}
+
+.node-badge {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: nodeAppear 0.38s var(--ease) var(--delay, 0s) forwards;
+}
+
+.node-ripple,
+.intro-ring-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: calmPulse 2.6s ease-out infinite;
+}
+
+.intro-spot {
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.intro-spot.is-dim {
+  opacity: 0.16;
+}
+
+/* Signal Legend under diagram */
+.fig-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-top: 14px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.sig-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.sig-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-sub);
+}
+
+.sig-swatch {
+  width: 18px;
+  height: 2px;
+  background: var(--sc);
+  flex: none;
+}
+
+.fig-tip {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   RIGHT SPECIFICATION COLUMN (QUIET HAIRLINE EDITORIAL)
+   ========================================================================== */
+.memo {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.memo.is-swap {
+  animation: quietFade 0.32s var(--ease);
+}
+
+/* Monochrome hairline spec strip (NO colored pills) */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tags:empty {
+  display: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 5px 11px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tag.mode {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.tag.mode .term {
+  color: var(--bg);
+  border-bottom-color: rgba(241, 242, 237, 0.55);
+}
+
+.tag.on {
+  border-color: var(--rule-strong);
+  background: var(--bg-soft);
+}
+
+.tag.input-tag em {
+  font-style: normal;
+  color: var(--ink-muted);
+}
+
+.tag.input-tag strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* "どんなときに使う？" editorial callout */
+.when-box {
+  padding: 2px 0 2px 16px;
+  border-left: 1.5px solid var(--ink);
+}
+
+.when-label {
+  font-size: 11.5px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.when-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.memo dl {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.spec-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.memo dt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+  margin: 0;
+}
+
+.step-reset-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 11.5px;
+  padding: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  cursor: pointer;
+}
+
+.step-reset-btn[hidden] {
+  display: none;
+}
+
+.memo dd {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+/* Interactive Step List (hairline rows, linked with diagram lines) */
+.step-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  padding: 12px 8px 12px 0;
+  text-align: left;
+  color: var(--ink);
+  background: transparent;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  user-select: none;
+  transition: padding-left 0.25s var(--ease), background 0.2s, opacity 0.25s;
+}
+
+.step-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: var(--sc, var(--ink));
+  transform: scaleY(0);
+  transition: transform 0.28s var(--ease);
+}
+
+.step-card:hover {
+  padding-left: 10px;
+  background: rgba(22, 26, 20, 0.025);
+}
+
+.step-card[aria-pressed="true"] {
+  padding-left: 12px;
+  background: var(--bg-soft);
+}
+
+.step-card[aria-pressed="true"]::before {
+  transform: scaleY(1);
+}
+
+.step-card:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.step-badge {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--sc, var(--ink));
+  color: var(--sc, var(--ink));
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1;
+  margin-top: 2px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.step-card[aria-pressed="true"] .step-badge {
+  background: var(--sc, var(--ink));
+  color: var(--bg);
+}
+
+.step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.step-main {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.step-sub {
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.6;
+  color: var(--ink-sub);
+}
+
+.how-box {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.need-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.need-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 400;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.need-list li:last-child {
+  border-bottom: none;
+}
+
+.need-list li::before {
+  content: "";
+  width: 10px;
+  height: 1px;
+  background: var(--rule-strong);
+  flex: none;
+}
+
+.hint {
+  margin: 4px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.8;
+}
+
+/* ==========================================================================
+   GLOSSARY TERM CHIP & QUIET FLOATING POPOVER
+   ========================================================================== */
+.term {
+  display: inline;
+  padding: 0 1px;
+  margin: 0;
+  border: none;
+  border-bottom: 1px dotted var(--ink-sub);
+  background: transparent;
+  color: inherit;
+  cursor: help;
+  transition: background 0.18s;
+}
+
+.term:hover,
+.term:focus-visible,
+.term.is-open {
+  background: rgba(22, 26, 20, 0.08);
+  outline: none;
+}
+
+.tag.mode .term:hover,
+.tag.mode .term:focus-visible,
+.tag.mode .term.is-open {
+  background: rgba(241, 242, 237, 0.18);
+}
+
+.term-pop {
+  position: fixed;
+  z-index: 200;
+  width: min(304px, calc(100vw - 24px));
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
+  padding: 15px 17px;
+  box-shadow: 0 12px 28px -12px rgba(22, 26, 20, 0.22);
+  pointer-events: auto;
+  animation: popQuiet 0.2s var(--ease);
+}
+
+.term-pop[hidden] {
+  display: none;
+}
+
+@keyframes popQuiet {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.term-pop-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.term-pop-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.term-pop-read {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--ink-muted);
+}
+
+.term-pop-body {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-sub);
+}
+
+/* ==========================================================================
+   FOOTER & CREDITS (QUIET SAGE BAND)
+   ========================================================================== */
+.site-footer {
+  background: var(--sage);
+  color: var(--ink-on-sage);
+  padding: clamp(56px, 7vw, 96px) var(--gutter) clamp(44px, 5vw, 68px);
+}
+
+.footer-in {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.footer-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule-on-sage);
+}
+
+.footer-title {
+  margin: 0;
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 300;
+  color: var(--ink-on-sage-sub);
+}
+
+.site-footer details {
+  border-bottom: 1px solid var(--rule-on-sage);
+}
+
+.site-footer summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--ink-on-sage);
+  list-style: none;
+}
+
+.site-footer summary::-webkit-details-marker { display: none; }
+
+.site-footer summary .chev {
+  width: 15px;
+  height: 15px;
+  transition: transform 0.25s var(--ease);
+  flex: none;
+}
+
+.site-footer details[open] summary .chev {
+  transform: rotate(180deg);
+}
+
+.site-footer ul {
+  margin: 0;
+  padding: 4px 0 24px 18px;
+  columns: 2;
+  column-gap: 36px;
+  font-size: 12.5px;
+  font-weight: 300;
+  color: var(--ink-on-sage-sub);
+}
+
+.site-footer li {
+  break-inside: avoid;
+  padding: 4px 0;
+}
+
+.site-footer a:hover {
+  color: var(--ink-on-sage);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ==========================================================================
+   LIGHTBOX MODAL (FULL-SCREEN DIAGRAM INSPECTOR)
+   ========================================================================== */
+.lb-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+  flex-direction: column;
+  background: rgba(22, 26, 20, 0.9);
+  padding: 20px;
+}
+
+.lb-modal.open {
+  display: flex;
+  animation: quietFade 0.2s var(--ease);
+}
+
+.lb-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto 14px;
+  color: var(--ink-on-sage);
+}
+
+.lb-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.lb-title {
+  font-size: 15px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-route {
+  font-size: 12.5px;
+  color: var(--ink-on-sage-sub);
+  white-space: nowrap;
+}
+
+.lb-close {
+  border: 1px solid var(--rule-on-sage);
+  background: transparent;
+  color: var(--ink-on-sage);
+  padding: 6px 14px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lb-close:hover {
+  background: rgba(241, 242, 237, 0.12);
+}
+
+.lb-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.lb-stage {
+  position: relative;
+  max-width: min(1360px, 100%);
+  max-height: calc(100vh - 104px);
+  background: var(--bg-paper);
+  padding: 6px;
+}
+
+.lb-stage-inner {
+  position: relative;
+}
+
+.lb-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 116px);
+  width: auto;
+  height: auto;
+}
+
+.lb-stage svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (1440px -> 900px -> 390px -> 360px)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .sec-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .pick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .memo dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 32px;
+  }
+  .hero-slide {
+    padding: 72px 24px 110px 24vw;
+  }
+}
+
+@media (max-width: 780px) {
+  .brand-models {
+    display: none;
+  }
+  .gear-editorial {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
+  .gear-item:nth-child(2n) {
+    margin-top: 0;
+  }
+  .steps-rail,
+  .bar-cat {
+    display: none;
+  }
+  .memo dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero {
+    min-height: 760px;
+    padding-top: 84px;
+  }
+  .hero-slide {
+    align-items: flex-start;
+    justify-content: center;
+    padding: 88px 24px 260px;
+  }
+  .hero-slide img {
+    width: min(460px, 84%);
+    max-height: 44vh;
+  }
+  .hero-veil {
+    background: linear-gradient(
+      180deg,
+      rgba(126, 127, 121, 0.1) 0%,
+      rgba(126, 127, 121, 0.42) 48%,
+      rgba(126, 127, 121, 0.92) 76%
+    );
+  }
+  .hero-inner {
+    padding-bottom: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-nav {
+    height: 56px;
+    padding: 0 16px;
+  }
+  .nav-links {
+    gap: 14px;
+  }
+  .nav-links a {
+    font-size: 12px;
+  }
+  .nav-links a[href="#credits"] {
+    display: none;
+  }
+  .hero {
+    min-height: 620px;
+    padding: 72px 16px 24px;
+  }
+  .hero-slide {
+    padding: 72px 20px 230px;
+  }
+  .hero-slide img {
+    width: min(310px, 82%);
+    max-height: 34vh;
+  }
+  .hero h1 {
+    font-size: 38px;
+    margin-bottom: 14px;
+  }
+  .hero-lead {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .hero-inner {
+    padding-bottom: 28px;
+  }
+  .hero-foot {
+    padding-top: 14px;
+    font-size: 11.5px;
+  }
+  .hero-slide-controls {
+    gap: 12px;
+  }
+  .hero-slide-btn .slide-model {
+    display: none;
+  }
+  .view {
+    min-height: 920px;
+  }
+  .sec,
+  .wiring-sec {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .flow-tabs {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .flow-tab {
+    font-size: 12px;
+  }
+  .flow-canvas {
+    padding: 14px 10px;
+  }
+  .flow-mobile-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--ink-sub);
+    margin-bottom: 10px;
+  }
+  .pick {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .bar {
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    gap: 10px;
+    height: 60px;
+  }
+  .nav-btn {
+    width: 42px;
+    height: 36px;
+  }
+  .nav-btn svg {
+    width: 18px;
+  }
+  .bar-pos {
+    font-size: 17px;
+  }
+  .bar-pos.is-intro {
+    font-size: 11.5px;
+  }
+  .bar-sep {
+    height: 14px;
+  }
+  .bar-ttl {
+    font-size: 15px;
+  }
+  .fig-route-label {
+    display: none;
+  }
+  .fig-btn span {
+    display: none;
+  }
+  .site-footer ul {
+    columns: 1;
+  }
+  .lb-route {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — Calm, completely static fallback
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sr {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .marquee,
+  .fl-line,
+  .fl-line-out,
+  .fl-wave,
+  .fl-meter-l,
+  .fl-meter-r,
+  .wire-draw,
+  .wire-flow-fwd,
+  .wire-flow-rev,
+  .node-badge,
+  .node-ripple,
+  .intro-ring-pulse,
+  .fig-wrap.is-swap img,
+  .memo.is-swap,
+  .lb-modal.open,
+  .term-pop {
+    animation: none !important;
+  }
+  .wire-draw {
+    stroke-dashoffset: 0 !important;
+  }
+  .node-badge {
+    opacity: 1 !important;
+  }
+  .wire-flow-fwd,
+  .wire-flow-rev {
+    opacity: 0.65 !important;
+  }
+  .hero-slide,
+  .hero-slide img,
+  .gear-frame img,
+  .long-arrow svg,
+  .pk,
+  .pk::before,
+  .nav-btn,
+  .nav-btn svg,
+  .step-card,
+  .step-card::before,
+  .fl-knob {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   CLAUDE: つなぎ方の章だけ雰囲気を変える
+   壁＝深いセージの帯（端から端まで）／図＝壁に掛けた白い紙のプリント
+   図は全幅で大きく、説明は図の下に3列（どんなとき｜手順｜まとめ・いるもの）
+   ========================================================================== */
+.wiring-sec {
+  --bg: #5E605A;
+  --bg-soft: rgba(241, 242, 237, 0.08);
+  --ink: #F1F2ED;
+  --ink-sub: rgba(241, 242, 237, 0.78);
+  --ink-muted: rgba(241, 242, 237, 0.55);
+  --rule: rgba(241, 242, 237, 0.18);
+  --rule-strong: rgba(241, 242, 237, 0.5);
+  max-width: none;
+  background: var(--bg);
+  color: var(--ink);
+  padding-left: max(var(--gutter), calc((100% - var(--max-w)) / 2 + var(--gutter)));
+  padding-right: max(var(--gutter), calc((100% - var(--max-w)) / 2 + var(--gutter)));
+}
+.wiring-sec .stage { background: transparent; border-bottom: 0; }
+.wiring-sec .pk:hover { background: rgba(241, 242, 237, 0.04); }
+.wiring-sec .nav-btn:hover { background: rgba(241, 242, 237, 0.1); }
+.wiring-sec .nav-btn:active { background: var(--ink); color: var(--bg); }
+
+/* 図：壁に掛かった紙のプリント（中だけ明るい配色に戻す） */
+.wiring-sec .fig-card {
+  --bg: #F1F2ED;
+  --bg-soft: #E7E8E2;
+  --ink: #161A14;
+  --ink-sub: #5A5E57;
+  --ink-muted: #888C84;
+  --rule: rgba(22, 26, 20, 0.14);
+  --rule-strong: rgba(22, 26, 20, 0.42);
+  background: #F4F4F0;
+  color: var(--ink);
+  padding: clamp(16px, 2.2vw, 32px) clamp(16px, 2.6vw, 40px) clamp(14px, 1.8vw, 24px);
+}
+.wiring-sec .fig-canvas { border: 0; padding: 0; background: transparent; }
+.wiring-sec .fig-head { margin-bottom: clamp(10px, 1.4vw, 18px); }
+
+/* 図を全幅に、説明は下へ */
+.wiring-sec .view {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 4.4vw, 60px);
+  min-height: 0;
+  padding-top: clamp(20px, 2.4vw, 32px);
+}
+
+/* 説明：3列。文字を一回り大きく */
+.wiring-sec .memo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.45fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 18px clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.wiring-sec .tags { grid-column: 1; grid-row: 1; }
+.wiring-sec .when-box { grid-column: 1; grid-row: 2; border-left-color: var(--ink); padding-left: 18px; }
+.wiring-sec .hint { grid-column: 1; grid-row: 3; margin-top: 6px; }
+.wiring-sec .memo dl {
+  grid-column: 2 / 4;
+  grid-row: 1 / 4;
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 30px clamp(28px, 4vw, 64px);
+  align-items: start;
+}
+.wiring-sec .memo dl > .spec-block:first-child { grid-row: span 3; }
+.wiring-sec .when-label { font-size: 12.5px; margin-bottom: 8px; }
+.wiring-sec .when-text { font-size: clamp(17px, 1.5vw, 20px); font-weight: 300; line-height: 1.75; letter-spacing: 0.02em; }
+.wiring-sec .memo dt { font-size: 12.5px; }
+.wiring-sec .memo dd, .wiring-sec .how-box { font-size: 15.5px; line-height: 1.8; }
+.wiring-sec .step-card { padding: 16px 8px 16px 0; grid-template-columns: 30px minmax(0, 1fr); }
+.wiring-sec .step-card:hover { background: rgba(241, 242, 237, 0.05); }
+.wiring-sec .step-card[aria-pressed="true"] { background: rgba(241, 242, 237, 0.1); }
+.wiring-sec .step-card::before { background: var(--ink); }
+.wiring-sec .step-badge { width: 26px; height: 26px; font-size: 13px; border-color: var(--rule-strong); color: var(--ink); }
+.wiring-sec .step-card[aria-pressed="true"] .step-badge { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.wiring-sec .step-main { font-size: 15.5px; line-height: 1.65; }
+.wiring-sec .step-sub { font-size: 13px; color: var(--ink-sub); }
+.wiring-sec .need-list li { font-size: 15.5px; padding: 11px 0; }
+.wiring-sec .need-list li::before { background: var(--ink-muted); }
+.wiring-sec .tag { font-size: 12.5px; padding: 6px 12px; }
+.wiring-sec .tag.on { background: rgba(241, 242, 237, 0.12); }
+.wiring-sec .tag.mode { background: var(--ink); color: var(--bg); }
+.wiring-sec .tag.mode .term { color: var(--bg); }
+.wiring-sec .term { border-bottom-color: rgba(241, 242, 237, 0.5); }
+.wiring-sec .fig-card .term { border-bottom-color: var(--rule-strong); }
+
+.wiring-sec { padding-bottom: clamp(64px, 7vw, 104px); }
+.wiring-sec .grp h3 { font-size: 15px; }
+.wiring-sec .pk { padding-top: 15px; padding-bottom: 15px; }
+.wiring-sec .pk .n { font-size: 15px; }
+.wiring-sec .pk .t { font-size: 15.5px; }
+.wiring-sec .pk .r { font-size: 12.5px; color: var(--ink-sub); }
+.wiring-sec .sec-desc { color: var(--ink-sub); font-size: 14.5px; }
+
+@media (max-width: 1080px) {
+  .wiring-sec .memo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .wiring-sec .tags { grid-column: 1 / 3; }
+  .wiring-sec .when-box { grid-column: 1 / 3; }
+  .wiring-sec .hint { grid-column: 1 / 3; grid-row: 4; }
+  .wiring-sec .memo dl { grid-column: 1 / 3; grid-row: 3; }
+}
+@media (max-width: 700px) {
+  .wiring-sec .memo dl { grid-template-columns: minmax(0, 1fr); }
+  .wiring-sec .memo dl > .spec-block:first-child { grid-row: auto; }
+  .wiring-sec .view { min-height: 0; }
+  .wiring-sec .fig-card { padding: 12px 12px 10px; }
+}
+
+/* ==========================================================================
+   CLAUDE: 02 基礎（端子・ケーブル・言葉）
+   ========================================================================== */
+.kiso .k-part { margin-top: clamp(48px, 6vw, 96px); }
+.kiso .k-part:first-of-type { margin-top: clamp(28px, 3vw, 44px); }
+.k-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 clamp(20px, 2.4vw, 32px); padding-bottom: 14px; border-bottom: 1px solid var(--rule-strong); font-size: clamp(22px, 2.2vw, 30px); font-weight: 300; letter-spacing: 0.04em; }
+.k-h .k-hn { font-size: 14px; color: var(--ink-muted); width: 22px; }
+.k-h small { margin-left: auto; font-size: 12.5px; color: var(--ink-muted); font-weight: 300; }
+.k-panel { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; padding: clamp(16px, 2vw, 28px) 0 clamp(28px, 3vw, 48px); }
+.k-panel + .k-panel { border-top: 1px solid var(--rule); padding-top: clamp(28px, 3vw, 48px); }
+.k-panel.is-rev .k-photo { order: 2; }
+.k-photo { margin: 0; position: sticky; top: 90px; background: var(--bg-soft); padding: clamp(20px, 3vw, 44px) clamp(14px, 2vw, 28px) 14px; }
+.k-photo img { display: block; width: 100%; height: auto; }
+.k-photo figcaption { margin-top: 14px; font-size: 12px; color: var(--ink-muted); }
+.k-rows { list-style: none; margin: 0; padding: 0; }
+.k-row { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; padding: 16px 0 18px; border-bottom: 1px solid var(--rule); }
+.k-row:first-child { padding-top: 4px; }
+.k-no { grid-row: span 3; font-size: 13px; color: var(--ink-muted); padding-top: 5px; }
+.k-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+.k-name b { font-size: 21px; font-weight: 400; letter-spacing: 0.04em; }
+.k-name i, .k-word dt i { font-style: normal; font-size: 12px; color: var(--ink-muted); }
+.k-row p, .k-cable p, .k-word p { margin: 0; font-size: 14px; line-height: 1.85; color: var(--ink-sub); }
+.k-uses { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; margin-top: 8px; }
+.k-ul { font-size: 11.5px; color: var(--ink-muted); margin-right: 4px; }
+.k-u { min-width: 30px; height: 24px; padding: 0 6px; border: 1px solid var(--rule); background: transparent; font-size: 12.5px; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.k-u:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.k-u:active { transform: translateY(1px); }
+.k-cables { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.4vw, 36px); }
+.k-cimg { aspect-ratio: 4 / 3; background: #fff; display: grid; place-items: center; padding: 18px; overflow: hidden; }
+.k-cimg img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s var(--ease); }
+.k-cable:hover .k-cimg img { transform: scale(1.04); }
+.k-ctop { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 14px 0 6px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.k-ctop h4 { margin: 0; font-size: 16px; font-weight: 400; letter-spacing: 0.04em; }
+.k-ctop span { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+.k-words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(28px, 4vw, 64px); margin: 0; }
+.k-word { display: grid; grid-template-columns: minmax(120px, 0.7fr) minmax(0, 1.3fr); gap: 6px 18px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.k-word dt b { display: block; font-size: 16px; font-weight: 400; letter-spacing: 0.04em; }
+.k-word dd { margin: 0; }
+@media (max-width: 1080px) {
+  .k-cables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .k-words { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 780px) {
+  .k-panel { grid-template-columns: minmax(0, 1fr); }
+  .k-panel.is-rev .k-photo { order: 0; }
+  .k-photo { position: static; }
+  .k-h small { margin-left: 0; width: 100%; }
+}
+@media (max-width: 560px) {
+  .k-cables { gap: 24px 12px; }
+  .k-cimg { padding: 10px; }
+  .k-ctop { flex-direction: column; gap: 0; }
+  .k-ctop h4 { font-size: 14.5px; }
+  .k-cable p { font-size: 13px; }
+  .k-word { grid-template-columns: minmax(0, 1fr); }
+  .k-name b { font-size: 19px; }
+}
+
+.wiring-sec .pick { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 780px) { .wiring-sec .pick { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==========================================================================
+   CLAUDE: 03 機材とソフト（図鑑）
+   ========================================================================== */
+.zukan { border-top: 1px solid var(--rule); }
+.z-kinds { display: flex; flex-wrap: wrap; row-gap: 10px; gap: 10px clamp(18px, 3vw, 44px); margin-top: clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--rule-strong); }
+.z-kind { position: relative; padding: 0 0 14px; border: 0; background: none; font-size: clamp(17px, 1.6vw, 21px); font-weight: 300; letter-spacing: 0.04em; color: var(--ink-muted); cursor: pointer; transition: color .25s; }
+.z-kind::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+.z-kind[aria-selected="true"] { color: var(--ink); }
+.z-kind[aria-selected="true"]::after { transform: scaleX(1); }
+.z-kind:hover { color: var(--ink); }
+.z-models { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 clamp(22px, 2.6vw, 34px); }
+.z-model { padding: 7px 16px; border: 1px solid var(--rule); background: transparent; font-size: 14px; letter-spacing: 0.04em; color: var(--ink-sub); cursor: pointer; transition: all .2s; }
+.z-model:hover { border-color: var(--ink); color: var(--ink); }
+.z-model[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.z-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.z-card.is-swap { animation: quietFade .4s var(--ease); }
+.z-pic { background: var(--bg-soft); aspect-ratio: 5 / 4; display: grid; place-items: center; padding: clamp(18px, 3vw, 44px); position: relative; }
+.z-pic img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.z-pic.is-line { background: var(--sage); }
+.z-shape { width: min(78%, 360px); fill: none; stroke: var(--ink-on-sage); stroke-width: 1.2; stroke-linecap: round; }
+.z-shape-note { position: absolute; left: 16px; bottom: 12px; font-size: 11.5px; color: var(--ink-on-sage-sub); }
+.z-kindlabel { margin: 0; font-size: 12.5px; color: var(--ink-muted); }
+.z-name { margin: 2px 0 2px; font-size: clamp(30px, 3.4vw, 46px); font-weight: 300; letter-spacing: 0.03em; line-height: 1.2; }
+.z-role { margin: 0 0 18px; font-size: 14.5px; color: var(--ink-sub); }
+.z-block { padding: 14px 0; border-top: 1px solid var(--rule); }
+.z-block h4 { margin: 0 0 6px; font-size: 12.5px; font-weight: 400; letter-spacing: 0.05em; color: var(--ink-muted); }
+.z-block p { margin: 0; font-size: 14.5px; line-height: 1.85; }
+.z-ports { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.z-ports li { padding: 4px 10px; border: 1px solid var(--rule); font-size: 13px; }
+.z-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.z-diff p { font-size: 15px; color: var(--ink); }
+.z-sw { margin-top: clamp(56px, 7vw, 104px); }
+.z-table { border-top: 1px solid var(--rule-strong); }
+.z-tr { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 8px clamp(16px, 2.4vw, 36px); padding: 16px 0; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.75; align-items: start; }
+.z-tr > span { color: var(--ink-sub); }
+.z-tr > span:first-child { color: var(--ink); }
+.z-th > span { font-size: 12.5px; color: var(--ink-muted) !important; }
+.z-tr b { display: block; font-weight: 500; color: var(--ink); }
+.z-ng { color: var(--ink-muted) !important; text-decoration: line-through; text-decoration-thickness: 1px; }
+.z-tr .k-uses { margin-top: 0; }
+.z-note { margin: 14px 0 0; font-size: 12px; color: var(--ink-muted); }
+.wiring-sec .tag.sw-tag em { font-style: normal; color: var(--ink-muted); }
+.wiring-sec .tag.sw-tag strong { font-weight: 500; }
+@media (max-width: 900px) {
+  .z-card { grid-template-columns: minmax(0, 1fr); }
+  .z-pic { aspect-ratio: 16 / 10; }
+  .z-tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .z-tr > span:first-child { grid-column: 1 / 3; }
+  .z-tr > span:last-child { grid-column: 1 / 3; }
+  .z-th > span:first-child, .z-th > span:last-child { display: none; }
+}
+@media (max-width: 560px) {
+  .z-two { grid-template-columns: minmax(0, 1fr); }
+  .z-two .z-block + .z-block { border-top: 1px solid var(--rule); }
+  .z-models { gap: 6px; }
+  .z-model { padding: 6px 12px; font-size: 13px; }
+}
+
+/* ソフトのちがい・DVSモード */
+.z-swgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(16px, 2.4vw, 32px); }
+.z-swcard { padding: clamp(22px, 2.8vw, 40px); background: var(--bg-soft); display: flex; flex-direction: column; gap: 12px; }
+.z-swcard.is-dark { background: #5E605A; color: #F1F2ED; --ink: #F1F2ED; --ink-sub: rgba(241,242,237,.8); --ink-muted: rgba(241,242,237,.58); --rule: rgba(241,242,237,.22); --bg: #5E605A; }
+.z-swname { margin: 0; font-size: 13px; letter-spacing: 0.06em; color: var(--ink-muted); }
+.z-swlead { margin: 0; font-size: clamp(22px, 2.2vw, 30px); font-weight: 300; letter-spacing: 0.03em; line-height: 1.4; color: var(--ink); }
+.z-swtext { margin: 0; font-size: 14.5px; line-height: 1.85; color: var(--ink-sub); }
+.z-swtext b { color: var(--ink); font-weight: 500; }
+.z-swlist { list-style: none; counter-reset: sw; margin: 4px 0; padding: 0; }
+.z-swlist li { counter-increment: sw; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 10px; padding: 14px 0; border-top: 1px solid var(--rule); }
+.z-swlist li::before { content: counter(sw); grid-row: span 3; width: 24px; height: 24px; border: 1px solid var(--ink-muted); border-radius: 50%; display: grid; place-items: center; font-size: 12px; margin-top: 3px; }
+.z-swlist b { font-size: 16.5px; font-weight: 400; color: var(--ink); }
+.z-swlist span { font-size: 14px; line-height: 1.8; color: var(--ink-sub); }
+.z-swcard .k-uses { margin-top: 4px; }
+.z-modeh { margin-top: clamp(48px, 6vw, 88px) !important; }
+.z-modelead { margin: 0 0 clamp(18px, 2vw, 28px); font-size: 14.5px; line-height: 1.9; color: var(--ink-sub); max-width: 760px; }
+.z-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); }
+.z-mode { padding: clamp(20px, 2.4vw, 32px) clamp(16px, 2vw, 28px) clamp(22px, 2.4vw, 32px) 0; }
+.z-mode + .z-mode { border-left: 1px solid var(--rule); padding-left: clamp(16px, 2vw, 28px); }
+.z-mk { margin: 0; font-size: clamp(40px, 4.4vw, 60px); font-weight: 300; line-height: 1; letter-spacing: 0.04em; }
+.z-mr { margin: 6px 0 14px; font-size: 12px; color: var(--ink-muted); }
+.z-ml { margin: 0 0 8px; font-size: 16px; color: var(--ink); }
+.z-mt { margin: 0; font-size: 14px; line-height: 1.85; color: var(--ink-sub); }
+.z-mode.is-pick .z-ml::after { content: "よく使う"; margin-left: 10px; padding: 1px 8px; border: 1px solid var(--rule-strong); font-size: 11.5px; color: var(--ink-sub); vertical-align: 2px; }
+@media (max-width: 900px) {
+  .z-swgrid { grid-template-columns: minmax(0, 1fr); }
+  .z-modes { grid-template-columns: minmax(0, 1fr); }
+  .z-mode, .z-mode + .z-mode { border-left: 0; padding-left: 0; border-bottom: 1px solid var(--rule); }
+}
+
+.k-cimg { position: relative; min-height: 0; }
+.k-cimg img { position: absolute; inset: 16px; width: calc(100% - 32px); height: calc(100% - 32px); object-fit: contain; }
+@media (max-width: 560px) { .k-cimg img { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); } }
+
+.z-swname { display: flex; align-items: center; gap: 12px; margin-bottom: 6px !important; }
+.z-logo { display: block; width: auto; }
+.z-logo.is-rb { height: 22px; }
+.z-logo.is-se { height: 28px; }
+.z-swname .geo { font-size: 14px; letter-spacing: 0.08em; color: var(--ink-sub); padding-top: 4px; }
+@media (max-width: 560px) { .z-logo.is-rb { height: 18px; } .z-logo.is-se { height: 23px; } }
+
+/* ==========================================================================
+   CLAUDE: つなぎ方＝学習パネル（暗い帯の上に置いた明るい机）
+   ========================================================================== */
+.wiring-sec .stage {
+  --bg: #F1F2ED; --bg-soft: #E7E8E2; --ink: #161A14; --ink-sub: #5A5E57; --ink-muted: #888C84;
+  --rule: rgba(22, 26, 20, 0.14); --rule-strong: rgba(22, 26, 20, 0.42);
+  background: #F1F2ED; color: var(--ink); border: 0;
+  padding: 0 clamp(16px, 3vw, 44px) clamp(20px, 3vw, 44px);
+}
+.wiring-sec .stage .term { border-bottom-color: var(--rule-strong); }
+.wiring-sec .stage .nav-btn:hover { background: var(--bg-soft); }
+.wiring-sec .stage .fig-card { background: #FBFBF8; border: 1px solid var(--rule); }
+.wiring-sec .stage .tag.on { background: var(--bg-soft); }
+.wiring-sec .stage .step-card:hover { background: rgba(22,26,20,.035); }
+.wiring-sec .stage .step-card[aria-pressed="true"] { background: var(--bg-soft); }
+.wiring-sec .stage .step-card[aria-pressed="true"] .step-badge { color: #F1F2ED; }
+.lesson-top { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 18px 0 14px; border-bottom: 1px solid var(--rule); }
+.lesson-eyebrow { margin: 0; font-size: 13px; letter-spacing: 0.08em; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.lesson-eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--ink); }
+.lesson-progress { margin: 0; display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; color: var(--ink-muted); }
+.lesson-progress b { font-size: 20px; font-weight: 400; color: var(--ink); margin-left: 4px; }
+.lesson-progress i { font-style: normal; }
+.lesson-bar { align-self: center; position: relative; width: 120px; height: 2px; background: var(--rule); margin-left: 10px; }
+.lesson-bar span { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--ink); transition: width .6s var(--ease); }
+.ln { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 8px; border-radius: 50%; background: var(--ink); color: #F1F2ED; font-size: 11.5px; vertical-align: 1px; }
+.step-btns { display: inline-flex; gap: 14px; align-items: baseline; }
+.step-play-btn { border: 0; background: var(--ink); color: #F1F2ED; font-size: 12px; padding: 4px 12px; cursor: pointer; letter-spacing: .04em; transition: opacity .2s; }
+.step-play-btn:hover { opacity: .85; }
+.step-play-btn:active { transform: translateY(1px); }
+#pick .pk.is-done .t::after { content: "見た"; margin-left: 8px; padding: 0 6px; font-size: 10.5px; border: 1px solid var(--rule-strong); color: var(--ink-sub); vertical-align: 1px; }
+.wiring-sec .memo .quiz { grid-column: 1 / 4; grid-row: 4; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); margin-top: 8px; padding: clamp(16px, 2vw, 24px) clamp(16px, 2vw, 28px); background: var(--bg-soft); }
+.wiring-sec .memo .quiz .quiz-head { grid-column: 1 / 3; }
+.wiring-sec .memo .qz:last-child, .wiring-sec .memo .qz:nth-last-child(2) { border-bottom: 0; }
+.quiz:empty { display: none; }
+.quiz-head { font-size: 12.5px; letter-spacing: .06em; color: var(--ink-muted); padding-bottom: 6px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+.qz { padding: 12px 0 14px; border-bottom: 1px solid var(--rule); }
+.qz-q { margin: 0 0 10px; font-size: 14.5px; color: var(--ink); }
+.qz-q span { color: var(--ink-muted); font-size: 12.5px; margin-right: 8px; }
+.qz-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.qz-o { min-width: 56px; padding: 6px 12px; border: 1px solid var(--rule-strong); background: transparent; font-size: 13px; color: var(--ink); cursor: pointer; transition: background .2s, color .2s; }
+.qz-o:hover { background: var(--bg-soft); }
+.qz-o:active { transform: translateY(1px); }
+.qz-o.is-ok { background: var(--ink); color: #F1F2ED; border-color: var(--ink); }
+.qz-o.is-ng { text-decoration: line-through; color: var(--ink-muted); }
+.qz-r { margin: 8px 0 0; min-height: 1.6em; font-size: 13px; color: var(--ink-sub); }
+@media (max-width: 1080px) {
+  .wiring-sec .memo .quiz { grid-column: 1 / 3; grid-row: 5; }
+}
+@media (max-width: 560px) {
+  .wiring-sec .memo .quiz { grid-template-columns: minmax(0, 1fr); }
+  .wiring-sec .memo .quiz .quiz-head { grid-column: 1; }
+  .wiring-sec .stage { padding: 0 12px 16px; margin: 0 -4px; }
+  .lesson-bar { width: 70px; }
+}
+/* OSIA 2026-12-11: ←→の帯を章の中で画面上に貼りつける（説明を読んだ場所で→を押せる） */
+.wiring-sec .stage .bar { position: sticky; top: 64px; z-index: 20; background: #F1F2ED; }
+@media (max-width: 560px) { .wiring-sec .stage .bar { top: 56px; } }
+.dt-note { margin-left: 10px; font-size: 11.5px; color: var(--ink-muted); }
+.step-btns button { white-space: nowrap; }
+@media (max-width: 560px) { .dt-note { display: none; } }
+
+/* 写真のズーム */
+img.zoomable { cursor: zoom-in; }
+.zv { position: fixed; inset: 0; z-index: 200; background: rgba(241, 242, 237, 0.97); display: grid; place-items: center; }
+.zv[hidden] { display: none; }
+.zv-stage { position: absolute; inset: 56px 24px 48px; display: grid; place-items: center; overflow: hidden; touch-action: none; cursor: zoom-in; }
+.zv.is-zoomed .zv-stage { cursor: grab; }
+.zv-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; transition: transform .25s var(--ease); user-select: none; -webkit-user-drag: none; }
+.zv-tip { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0; text-align: center; font-size: 12px; color: #888C84; }
+.zv-close { position: absolute; top: 14px; right: 18px; border: 1px solid rgba(22,26,20,.42); background: transparent; padding: 6px 16px; font-size: 13px; color: #161A14; cursor: pointer; }
+.zv-close:hover { background: #161A14; color: #F1F2ED; }
+/* 図鑑：表・裏 */
+.z-pic { position: relative; }
+.z-side { position: absolute; right: 12px; top: 12px; display: flex; }
+.z-side button { border: 1px solid rgba(22,26,20,.3); background: rgba(241,242,237,.85); padding: 4px 14px; font-size: 13px; color: #161A14; cursor: pointer; }
+.z-side button + button { border-left: 0; }
+.z-side button[aria-pressed="true"] { background: #161A14; color: #F1F2ED; border-color: #161A14; }
+.z-pic.is-rear img { padding: 6% 0; }
+.k-photo::after, .z-pic::after { content: "押すと拡大"; position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: var(--ink-muted); pointer-events: none; }
+.z-pic.is-line::after { content: none; }
+.k-photo { position: relative; }
+
+/* 番号ボタンはなし */
+.k-uses { display: none !important; }
+
+/* ==========================================================================
+   つなぎ方：PCでは「1つなぎ方＝1ページ」。図が主役、手順は図の下の帯
+   ========================================================================== */
+.bar-when, .quiz-open, .quiz-close { display: none; }
+@media (min-width: 1081px) {
+  .wiring-sec .stage { --figh: calc(100vh - 400px); position: relative; }
+  .wiring-sec .lesson-top { padding: 6px 0 4px; }
+  .wiring-sec .bar { height: 56px; }
+  .wiring-sec .bar-title-group { min-width: 0; flex: 1; }
+  .wiring-sec .bar-when { display: block; flex: 1; min-width: 0; margin-left: 20px; padding-left: 20px; border-left: 1px solid var(--rule); font-size: 12.5px; line-height: 1.5; color: var(--ink-sub); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .wiring-sec .view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 10px 0 0; min-height: 0; }
+  .wiring-sec .fig-card { padding: 6px 14px 4px; transition: opacity .25s var(--ease); }
+  .wiring-sec .fig-head { padding-bottom: 4px; margin-bottom: 4px; }
+  .wiring-sec .fig-wrap { width: min(100%, calc(var(--figh) * 1.826)); margin: 0 auto; }
+  .wiring-sec .fig-foot { padding-top: 4px; }
+  .wiring-sec .fig-tip { display: none; }
+  /* 図の下の帯：手順 ｜ いるもの ｜ 確かめる */
+  .wiring-sec .memo { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 0 28px; padding: 0 2px; }
+  .wiring-sec .memo > * { grid-column: auto !important; grid-row: auto !important; }
+  .wiring-sec #tags, .wiring-sec .when-box { display: none !important; }
+  .wiring-sec #info { display: contents; }
+  .wiring-sec #info > .spec-block:first-child { display: flex; flex-direction: row; align-items: center; gap: 16px; min-width: 0; }
+  .wiring-sec #info > .spec-block:first-child > dt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; border: 0; padding: 0; white-space: nowrap; }
+  .wiring-sec .dt-note { display: none; }
+  .wiring-sec .step-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; flex: 1; min-width: 0; }
+  .wiring-sec .step-card { padding: 6px 12px; gap: 8px; border: 0; border-left: 1px solid var(--rule); align-items: flex-start; }
+  .wiring-sec .step-badge { width: 22px; height: 22px; font-size: 11.5px; flex: none; }
+  .wiring-sec .step-main { font-size: 13px; line-height: 1.5; }
+  .wiring-sec .step-sub { display: none; }
+  .wiring-sec .step-card { padding: 4px 10px; }
+  .wiring-sec .spec-block.spec-need { display: flex; flex-direction: column; gap: 2px; max-width: 280px; }
+  .wiring-sec .spec-need dt { border: 0; padding: 0; font-size: 12px; color: var(--ink-muted); }
+  .wiring-sec .spec-need dd { margin: 0; }
+  .wiring-sec #info .spec-need .need-list { display: flex; flex-direction: row; flex-wrap: wrap; gap: 0 14px; }
+  .wiring-sec .spec-need .need-list li { font-size: 13.5px; padding: 0; border: 0; }
+  .wiring-sec .spec-need .need-list li::before { display: none; }
+  .wiring-sec .quiz-open { display: inline-block; padding: 10px 22px; border: 1px solid var(--ink); background: var(--ink); color: #F1F2ED; font-size: 14px; letter-spacing: .04em; cursor: pointer; white-space: nowrap; }
+  .wiring-sec .quiz-open:hover { background: transparent; color: var(--ink); }
+  .wiring-sec .quiz-open:active { transform: translateY(1px); }
+  .wiring-sec .quiz-open[hidden] { display: none; }
+  /* 確かめよう：押したときだけ図の上に重ねる */
+  .wiring-sec .memo .quiz { display: none; position: absolute; z-index: 6; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 90%); margin: 0; padding: 18px 24px 14px; background: #F1F2ED; border: 1px solid var(--ink); grid-template-columns: 1fr; }
+  .wiring-sec .stage.quiz-on .memo .quiz { display: block; }
+  .wiring-sec .stage.quiz-on .fig-card { opacity: .25; }
+  .wiring-sec .memo .quiz .quiz-head { display: flex; justify-content: space-between; align-items: center; margin: 0; padding-bottom: 8px; }
+  .wiring-sec .quiz-close { display: inline-block; border: 0; border-bottom: 1px solid var(--ink-muted); background: transparent; padding: 2px 0; font-size: 12.5px; color: var(--ink-sub); cursor: pointer; }
+  .wiring-sec .qz { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .wiring-sec .qz:last-child { border-bottom: 0; }
+}
+@media (min-width: 1081px) and (max-height: 820px) {
+  .wiring-sec .stage { --figh: calc(100vh - 360px); }
+  .wiring-sec .lesson-top { display: none; }
+}
+
+/* クイズの入力つまみの写真 */
+.qz-fig { margin: 6px 0 10px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 14px; align-items: center; }
+.qz-fig img { width: 100%; display: block; border: 1px solid var(--rule); }
+.qz-fig figcaption { font-size: 12.5px; line-height: 1.6; color: var(--ink-sub); }
+.qz-fig figcaption b { font-weight: 500; color: var(--ink); }
+@media (max-width: 560px) { .qz-fig { grid-template-columns: 1fr; } }
+.wiring-sec .stage.quiz-on .memo .quiz { width: min(640px, 92%); }
+
+/* ==========================================================================
+   スクロールの動き（動きを減らす設定の人には出さない）
+   ========================================================================== */
+.scroll-line { position: fixed; left: 0; top: 0; z-index: 130; width: 100%; height: 2px; background: var(--ink); transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); pointer-events: none; }
+/* 章の見出し：線が伸び、文字が下から現れる */
+.mx .sec-head .sec-eyebrow i { width: 0; transition: width 1.1s var(--ease) .1s; }
+.mx .sec-head.is-in .sec-eyebrow i { width: 56px; }
+.mx .sec-head .sec-eyebrow span { opacity: 0; transition: opacity .8s var(--ease) .35s; }
+.mx .sec-head.is-in .sec-eyebrow span { opacity: 1; }
+.mx .sec-head .sec-title { clip-path: inset(0 0 100% 0); transform: translateY(.5em); transition: clip-path 1.2s cubic-bezier(.65, 0, .2, 1) .2s, transform 1.2s cubic-bezier(.65, 0, .2, 1) .2s; }
+.mx .sec-head.is-in .sec-title { clip-path: inset(-20% -5% -20% 0); transform: none; }
+/* ブースの写真：幕が上がるように出て、少しゆっくり動く */
+.mx .gear-item .gear-frame { clip-path: inset(100% 0 0 0); transition: clip-path 1.3s cubic-bezier(.7, 0, .2, 1); }
+.mx .gear-item.is-in .gear-frame { clip-path: inset(0 0 0 0); }
+.mx .gear-frame img { transform: none !important; scale: 1.16; translate: 0 var(--py, 0px); transition: scale 1.8s var(--ease), filter .4s; }
+.mx .gear-item.is-in .gear-frame img { scale: 1; }
+.mx .gear-item.is-in:hover .gear-frame img { scale: 1.045; transition: scale .85s var(--ease); }
+/* 基礎の写真：横から幕が開く */
+.mx .k-photo img { clip-path: inset(0 100% 0 0); transition: clip-path 1.4s cubic-bezier(.7, 0, .2, 1) .15s; }
+.mx .k-part.is-in .k-photo img { clip-path: inset(0 0 0 0); }
+/* 並んだものは順番に */
+.mx .st-item { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + .2s); }
+.mx .is-in .st-item { opacity: 1; transform: none; }
+/* つなぎ方の暗い帯：入るときに左右から広がる */
+.mx .wiring-sec.is-clip { clip-path: inset(0 calc((1 - var(--wp, 1)) * 6vw) round 0); }
+@media (prefers-reduced-motion: reduce) { .scroll-line { display: none; } }
+
+.qz-fig.is-two { grid-template-columns: minmax(0, 150px) minmax(0, 112px) minmax(0, 1fr); align-items: end; }
+@media (max-width: 560px) { .qz-fig.is-two { grid-template-columns: 1fr 1fr; } .qz-fig.is-two figcaption { grid-column: 1 / 3; } }
+/* 作った人 */
+.built-by { margin: clamp(40px, 5vw, 72px) 0 0; padding-top: 20px; border-top: 1px solid rgba(241,242,237,.18); display: flex; align-items: baseline; gap: 12px; font-family: "Jost", sans-serif; }
+.built-by span { font-size: 12px; font-weight: 300; letter-spacing: .12em; color: rgba(241,242,237,.55); }
+.built-by b { font-size: clamp(22px, 2.4vw, 30px); font-weight: 500; letter-spacing: .14em; color: #FFFFFF; }
+
+@media (min-width: 1081px) {
+  /* 確かめよう：2問を横に並べる */
+  .wiring-sec .stage.quiz-on .memo .quiz { display: grid; width: min(1000px, 94%); grid-template-columns: 1fr 1fr; gap: 0 32px; max-height: calc(100vh - 150px); overflow: auto; top: calc(50% + 20px); }
+  .wiring-sec .memo .quiz .quiz-head { grid-column: 1 / 3; }
+  .wiring-sec .memo .quiz .qz { border-bottom: 0; display: flex; flex-direction: column; }
+  .wiring-sec .memo .quiz .qz-q { min-height: 3em; }
+  .wiring-sec .memo .quiz .qz-fig { grid-template-columns: 1fr; gap: 8px; align-items: start; }
+  .wiring-sec .memo .quiz .qz-fig img { max-height: 150px; width: auto; max-width: 100%; }
+  .wiring-sec .memo .quiz .qz-fig.is-two { grid-template-columns: auto auto 1fr; justify-content: start; }
+  .wiring-sec .memo .quiz .qz-fig.is-two figcaption { grid-column: 1 / 4; }
+  .wiring-sec .memo .quiz .qz-opts { margin-top: auto; }
+}
+
+.unofficial { margin: 14px 0 0; font-size: 11.5px; line-height: 1.7; color: rgba(241,242,237,.55); }
+.built-by a { text-decoration: none; }
+.built-by a:hover b { opacity: .7; }
+</style>
+</head>
+<body>
+
+<!-- MINIMAL TOP NAVIGATION -->
+<nav class="site-nav" id="siteNav" aria-label="ページ内ナビゲーション">
+  <a href="#top" class="brand">
+    <span>DJのつなぎ方</span>
+    <span class="brand-models">CDJ-3000 · DJM-A9 · PLX-1000</span>
+  </a>
+  <div class="nav-links">
+    <a href="#booth">機材<sup class="cnt">4</sup></a>
+    <a href="#kiso">基礎</a>
+    <a href="#zukan">機材とソフト</a>
+    <a href="#wiring">つなぎ方<sup class="cnt">8</sup></a>
+    <a href="#credits">出典</a>
+  </div>
+</nav>
+
+<!-- HERO: FULL-BLEED SAGE STAGE + GIANT THIN TITLE -->
+<header class="hero" id="top">
+  <div class="hero-stage" id="heroStage" aria-hidden="true">
+    <div class="hero-slide is-active" data-slide="0">
+      <img src="photos/cdj_angle.webp" alt="">
+    </div>
+    <div class="hero-slide" data-slide="1">
+      <img src="photos/djm_frontangle.webp" alt="">
+    </div>
+    <div class="hero-slide" data-slide="2">
+      <img src="photos/tt_angle.webp" alt="">
+    </div>
+  </div>
+  <div class="hero-veil" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    <p class="hero-kicker">
+      <span class="hero-kicker-line" aria-hidden="true"></span>
+      <span>はじめてのDJ接続ガイド</span>
+    </p>
+    <h1>DJのつなぎ方</h1>
+    <p class="hero-lead">
+      8通りのつなぎ方を、写真と図で。<br>
+    </p>
+    <a href="#wiring" class="hero-cta">
+      <span class="long-arrow">
+        <span>つなぎ方<sup class="cnt">8</sup> を見る</span>
+        <svg viewBox="0 0 46 11" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+          <line x1="0" y1="5.5" x2="44" y2="5.5"/>
+          <polyline points="38.5,1 44.5,5.5 38.5,10"/>
+        </svg>
+      </span>
+    </a>
+  </div>
+
+  <div class="hero-foot">
+    <div class="hero-meta-left">
+      <span class="geo">8通りのつなぎ方 ＋ 基礎</span>
+    </div>
+    <div class="hero-slide-controls" aria-label="表示する機材写真を切り替え">
+      <button type="button" class="hero-slide-btn is-active" data-go="0">01<span class="slide-model"> CDJ-3000</span></button>
+      <button type="button" class="hero-slide-btn" data-go="1">02<span class="slide-model"> DJM-A9</span></button>
+      <button type="button" class="hero-slide-btn" data-go="2">03<span class="slide-model"> PLX-1000</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- CHAPTER 01: DJ BOOTH GEAR (ASYMMETRIC EDITORIAL LAYOUT) -->
+<section class="sec" id="booth" aria-label="DJブースの機材">
+  <div class="sec-head sr">
+    <div>
+      <div class="sec-eyebrow"><span>01</span><i></i><span>DJ Booth</span></div>
+      <h2 class="sec-title">DJブースって何がある？<sup class="cnt">4</sup></h2>
+    </div>
+  </div>
+
+  <div class="gear-editorial">
+    <article class="gear-item sr">
+      <button type="button" class="gear-frame" data-zm="cdj3000" aria-label="CDJ-3000の表と裏を見る">
+        <span class="gear-no">01 / 04</span>
+        <img src="photos/cdj_angle.webp" alt="CDJ-3000">
+      </button>
+      <div class="gear-meta">
+        <div class="gear-top-row">
+          <h3 class="gear-name">CDJ（CDJ-3000）</h3>
+          <span class="gear-role">曲を再生する機械</span>
+        </div>
+        <p class="gear-text">USBメモリーの曲を再生する。ふつう左右に2台。</p>
+        <button type="button" class="gear-link" data-zm="cdj3000">
+          <span class="long-arrow">
+            <span>表と裏を見る</span>
+            <svg viewBox="0 0 46 11" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <line x1="0" y1="5.5" x2="44" y2="5.5"/>
+              <polyline points="38.5,1 44.5,5.5 38.5,10"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </article>
+
+    <article class="gear-item sr sr-d1">
+      <button type="button" class="gear-frame is-sage" data-zm="a9" aria-label="DJM-A9の表と裏を見る">
+        <span class="gear-no">02 / 04</span>
+        <img src="photos/djm_frontangle.webp" alt="DJM-A9">
+      </button>
+      <div class="gear-meta">
+        <div class="gear-top-row">
+          <h3 class="gear-name">ミキサー（DJM-A9）</h3>
+          <span class="gear-role">音を混ぜる機械</span>
+        </div>
+        <p class="gear-text">左右の曲の音量を変えて、つなぐ。</p>
+        <button type="button" class="gear-link" data-zm="a9">
+          <span class="long-arrow">
+            <span>表と裏を見る</span>
+            <svg viewBox="0 0 46 11" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <line x1="0" y1="5.5" x2="44" y2="5.5"/>
+              <polyline points="38.5,1 44.5,5.5 38.5,10"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </article>
+
+    <article class="gear-item sr">
+      <button type="button" class="gear-frame is-sage" data-zm="plx1000" aria-label="PLX-1000の表と裏を見る">
+        <span class="gear-no">03 / 04</span>
+        <img src="photos/tt_angle.webp" alt="PLX-1000">
+      </button>
+      <div class="gear-meta">
+        <div class="gear-top-row">
+          <h3 class="gear-name">ターンテーブル（PLX-1000）</h3>
+          <span class="gear-role">レコードプレーヤー</span>
+        </div>
+        <p class="gear-text">レコードを針で読んで鳴らす。</p>
+        <button type="button" class="gear-link" data-zm="plx1000">
+          <span class="long-arrow">
+            <span>表と裏を見る</span>
+            <svg viewBox="0 0 46 11" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <line x1="0" y1="5.5" x2="44" y2="5.5"/>
+              <polyline points="38.5,1 44.5,5.5 38.5,10"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </article>
+
+    <article class="gear-item sr sr-d1">
+      <button type="button" class="gear-frame" data-zm="soft" aria-label="DJソフトのちがいを見る">
+        <span class="gear-no">04 / 04</span>
+        <img src="photos/pc.webp" alt="ノートPC">
+      </button>
+      <div class="gear-meta">
+        <div class="gear-top-row">
+          <h3 class="gear-name">PC（ノートパソコン）</h3>
+          <span class="gear-role">曲やDJソフトを入れる</span>
+        </div>
+        <p class="gear-text">曲を入れておき、DJソフトを動かす。</p>
+        <button type="button" class="gear-link" data-zm="soft">
+          <span class="long-arrow">
+            <span>DJソフトのちがいを見る</span>
+            <svg viewBox="0 0 46 11" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <line x1="0" y1="5.5" x2="44" y2="5.5"/>
+              <polyline points="38.5,1 44.5,5.5 38.5,10"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- QUIET HORIZONTAL PRODUCT STRIP -->
+<div class="strip-band" aria-label="機材ギャラリー">
+  <div class="strip-head">
+    <span>Equipment Gallery</span>
+    <span>真上・斜めから見るかたち</span>
+  </div>
+  <div class="marquee" id="marquee">
+    <div class="marquee-group">
+      <div class="strip-card">
+        <div class="strip-thumb"><img src="photos/cdj_top.webp" alt="CDJ-3000 上面"></div>
+        <div class="strip-cap"><span>CDJ-3000</span><span>上面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb is-sage"><img src="photos/djm_top.webp" alt="DJM-A9 上面"></div>
+        <div class="strip-cap"><span>DJM-A9</span><span>上面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb"><img src="photos/tt_top.webp" alt="PLX-1000 上面"></div>
+        <div class="strip-cap"><span>PLX-1000</span><span>上面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb is-sage"><img src="photos/cdj_frontangle.webp" alt="CDJ-3000 正面"></div>
+        <div class="strip-cap"><span>CDJ-3000</span><span>正面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb"><img src="photos/djm_angle.webp" alt="DJM-A9 正面"></div>
+        <div class="strip-cap"><span>DJM-A9</span><span>正面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb is-sage"><img src="photos/pc.webp" alt="PC"></div>
+        <div class="strip-cap"><span>Laptop PC</span><span>曲の再生・管理</span></div>
+      </div>
+    </div>
+    <!-- Duplicated for seamless continuous drift -->
+    <div class="marquee-group" aria-hidden="true">
+      <div class="strip-card">
+        <div class="strip-thumb"><img src="photos/cdj_top.webp" alt=""></div>
+        <div class="strip-cap"><span>CDJ-3000</span><span>上面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb is-sage"><img src="photos/djm_top.webp" alt=""></div>
+        <div class="strip-cap"><span>DJM-A9</span><span>上面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb"><img src="photos/tt_top.webp" alt=""></div>
+        <div class="strip-cap"><span>PLX-1000</span><span>上面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb is-sage"><img src="photos/cdj_frontangle.webp" alt=""></div>
+        <div class="strip-cap"><span>CDJ-3000</span><span>正面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb"><img src="photos/djm_angle.webp" alt=""></div>
+        <div class="strip-cap"><span>DJM-A9</span><span>正面</span></div>
+      </div>
+      <div class="strip-card">
+        <div class="strip-thumb is-sage"><img src="photos/pc.webp" alt=""></div>
+        <div class="strip-cap"><span>Laptop PC</span><span>曲の再生・管理</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTER 02: BASICS (端子・ケーブル・言葉) -->
+<section class="sec kiso" id="kiso" aria-label="基礎">
+  <div class="sec-head sr">
+    <div>
+      <div class="sec-eyebrow"><span>02</span><i></i><span>Basics</span></div>
+      <h2 class="sec-title">基礎</h2>
+    </div>
+    <p class="sec-desc">つなぐ前に知っておくこと。</p>
+  </div>
+  <div class="k-part sr">
+    <h3 class="k-h"><span class="k-hn geo">a</span>端子<sup class="cnt">9</sup></h3>
+    <div class="k-panel">
+      <figure class="k-photo"><img class="zoomable" src="photos/back_cdj.webp" alt="CDJ-3000の背面" loading="eager"><figcaption>CDJ-3000の背面</figcaption></figure>
+      <ul class="k-rows">
+        <li class="k-row"><span class="k-no geo">01</span><div class="k-name"><b class="geo">AUDIO OUT</b><i>オーディオ アウト</i></div><p>曲の音の出口（赤と白）。ミキサーのLINEへ。</p><span class="k-uses" data-uses="usb lan export dvs"></span></li>
+        <li class="k-row"><span class="k-no geo">02</span><div class="k-name"><b class="geo">DIGITAL OUT</b><i>デジタル アウト</i></div><p>デジタルの音の出口。ミキサーのDIGITAL INへ。</p><span class="k-uses" data-uses="digital"></span></li>
+        <li class="k-row"><span class="k-no geo">03</span><div class="k-name"><b class="geo">LINK</b><i>リンク</i></div><p>LANの口。曲のデータを分け合う。</p><span class="k-uses" data-uses="lan export"></span></li>
+        <li class="k-row"><span class="k-no geo">04</span><div class="k-name"><b class="geo">USB</b><i>ユーエスビー（Type-B）</i></div><p>PCとつなぐ口。CDJをリモコンにするとき。</p><span class="k-uses" data-uses="hid"></span></li>
+      </ul>
+    </div>
+    <div class="k-panel is-rev">
+      <figure class="k-photo"><img class="zoomable" src="photos/back_djm.webp" alt="DJM-A9の背面と上面" loading="eager"><figcaption>DJM-A9の背面と上面</figcaption></figure>
+      <ul class="k-rows">
+        <li class="k-row"><span class="k-no geo">01</span><div class="k-name"><b class="geo">LINE</b><i>ライン</i></div><p>CDJの音の入口。左をCH1、右をCH2。</p><span class="k-uses" data-uses="usb lan export dvs"></span></li>
+        <li class="k-row"><span class="k-no geo">02</span><div class="k-name"><b class="geo">PHONO</b><i>フォノ</i></div><p>レコード専用の入口。</p><span class="k-uses" data-uses="vinyl vinyldvs"></span></li>
+        <li class="k-row"><span class="k-no geo">03</span><div class="k-name"><b class="geo">DIGITAL IN</b><i>デジタル イン</i></div><p>デジタルの音の入口。</p><span class="k-uses" data-uses="digital"></span></li>
+        <li class="k-row"><span class="k-no geo">04</span><div class="k-name"><b class="geo">SIGNAL GND</b><i>シグナル グランド</i></div><p>アース線を止めるネジ。雑音を防ぐ。</p><span class="k-uses" data-uses="vinyl vinyldvs"></span></li>
+        <li class="k-row"><span class="k-no geo">05</span><div class="k-name"><b class="geo">USB A</b><i>ユーエスビー エー（上面）</i></div><p>上面・フタの中のPC用の口。</p><span class="k-uses" data-uses="hid dvs vinyldvs"></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="k-part sr">
+    <h3 class="k-h"><span class="k-hn geo">b</span>ケーブル<sup class="cnt">6</sup></h3>
+    <div class="k-cables">
+      <article class="k-cable"><div class="k-cimg"><img class="zoomable" src="photos/c_rca.webp" alt="RCAケーブル"></div><div class="k-ctop"><h4>RCAケーブル</h4><span>赤と白</span></div><p>赤が右、白が左の音。いちばん定番。</p><span class="k-uses" data-uses="usb lan export dvs"></span></article>
+      <article class="k-cable"><div class="k-cimg"><img class="zoomable" src="photos/c_gnd.webp" alt="アース線付きRCA"></div><div class="k-ctop"><h4>アース線付きRCA</h4><span>レコード用</span></div><p>レコード用。線の先をSIGNAL GNDへ。</p><span class="k-uses" data-uses="vinyl vinyldvs"></span></article>
+      <article class="k-cable"><div class="k-cimg"><img class="zoomable" src="photos/c_coax.webp" alt="同軸デジタルケーブル"></div><div class="k-ctop"><h4>同軸デジタルケーブル</h4><span>1本で左右</span></div><p>1本で左右の音をデジタルで送る。</p><span class="k-uses" data-uses="digital"></span></article>
+      <article class="k-cable"><div class="k-cimg"><img class="zoomable" src="photos/c_lan.webp" alt="LANケーブル"></div><div class="k-ctop"><h4>LANケーブル</h4><span>四角いツメ付き</span></div><p>曲のデータを運ぶ線。音は運ばない。</p><span class="k-uses" data-uses="lan export"></span></article>
+      <article class="k-cable"><div class="k-cimg"><img class="zoomable" src="photos/c_usb.webp" alt="USBケーブル（C-B）"></div><div class="k-ctop"><h4>USBケーブル（C-B）</h4><span>PCとつなぐ</span></div><p>PC（Type-C）と機材（Type-B）をつなぐ。</p><span class="k-uses" data-uses="hid dvs vinyldvs"></span></article>
+      <article class="k-cable"><div class="k-cimg"><img class="zoomable" src="photos/c_switch.webp" alt="LANスイッチ"></div><div class="k-ctop"><h4>LANスイッチ</h4><span>LANの分岐箱</span></div><p>3台以上をLANでつなぐ分岐の箱。</p><span class="k-uses" data-uses="export"></span></article>
+    </div>
+  </div>
+  <div class="k-part sr">
+    <h3 class="k-h"><span class="k-hn geo">c</span>言葉<sup class="cnt">6</sup></h3>
+    <dl class="k-words">
+      <div class="k-word"><dt><b>CH1 / CH2</b><i>チャンネル</i></dt><dd><p>ミキサーの列の番号。左がCH1、右がCH2。</p><span class="k-uses" data-uses="usb digital lan export"></span></dd></div>
+      <div class="k-word"><dt><b>入力つまみ</b><i>にゅうりょく</i></dt><dd><p>列ごとに、使う入口を選ぶつまみ。</p><span class="k-uses" data-uses="usb digital vinyl hid"></span></dd></div>
+      <div class="k-word"><dt><b>DVS</b><i>ディーブイエス</i></dt><dd><p>合図の音で、PCの曲を操る仕組み。</p><span class="k-uses" data-uses="dvs vinyldvs"></span></dd></div>
+      <div class="k-word"><dt><b>HID</b><i>エイチアイディー</i></dt><dd><p>CDJをPCのリモコンにするつなぎ方。</p><span class="k-uses" data-uses="hid"></span></dd></div>
+      <div class="k-word"><dt><b>LINK EXPORT</b><i>リンク エクスポート</i></dt><dd><p>PCの曲をLANでCDJへ送る機能。</p><span class="k-uses" data-uses="export"></span></dd></div>
+      <div class="k-word"><dt><b>制御WAV／制御盤</b><i>せいぎょ</i></dt><dd><p>DVS用の合図の音（CDJはデータ、レコードは専用盤）。</p><span class="k-uses" data-uses="dvs vinyldvs"></span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- CHAPTER 03: GEAR & SOFTWARE (機材図鑑) -->
+<section class="sec zukan" id="zukan" aria-label="機材とソフト">
+  <div class="sec-head sr">
+    <div>
+      <div class="sec-eyebrow"><span>03</span><i></i><span>Gear &amp; Software</span></div>
+      <h2 class="sec-title">機材とソフト<sup class="cnt">10</sup></h2>
+    </div>
+    <p class="sec-desc">機材ごとの差し込み口と、ソフトのちがい。</p>
+  </div>
+  <div class="z-kinds sr" role="tablist" aria-label="機材の種類" id="zKinds"></div>
+  <div class="z-models sr" role="tablist" aria-label="機種" id="zModels"></div>
+  <article class="z-card sr" id="zCard" aria-live="polite"></article>
+
+  <div class="z-sw sr">
+    <h3 class="k-h"><span class="k-hn geo">sw</span>rekordbox と Serato DJ Pro</h3>
+    <div class="z-swgrid">
+      <article class="z-swcard">
+        <p class="z-swname"><img class="z-logo is-rb" src="photos/logo_rekordbox.svg" alt="rekordbox"></p>
+        <p class="z-swlead">どのつなぎ方でも使える</p>
+        <p class="z-swtext">DVSだけ有料プラン（Core以上）。</p>
+        <span class="k-uses" data-uses="usb digital lan export hid dvs vinyldvs"></span>
+      </article>
+      <article class="z-swcard is-dark">
+        <p class="z-swname"><img class="z-logo is-se" src="photos/logo_serato.svg" alt="Serato"><span class="geo">DJ Pro</span></p>
+        <p class="z-swlead">CDJで使える方法は2つだけ</p>
+        <ol class="z-swlist">
+          <li><b>HID：USBケーブル3本</b><span>CDJ → PC に2本、PC → ミキサーに1本。</span><span class="k-uses" data-uses="hid"></span></li>
+          <li><b>DVS：USBケーブル1本</b><span>ミキサー ⇔ PC の1本だけ。DVSライセンスが別に必要。</span><span class="k-uses" data-uses="dvs vinyldvs"></span></li>
+        </ol>
+        <p class="z-swtext"><b>USBメモリー・LANでは渡せない。1本でつなぐならDVSだけ。</b></p>
+      </article>
+    </div>
+
+    <h3 class="k-h z-modeh"><span class="k-hn geo">dvs</span>ABS・REL・INT の切り替え</h3>
+    <p class="z-modelead">盤の動きを、曲にどこまで反映するか。rekordboxにもSeratoにもあります。</p>
+    <div class="z-modes">
+      <article class="z-mode"><p class="z-mk geo">ABS</p><p class="z-mr">アブソリュート</p><p class="z-ml">盤の位置 ＝ 曲の位置</p><p class="z-mt">本物のレコードに近い。ホットキュー・ループは使えない。</p></article>
+      <article class="z-mode is-pick"><p class="z-mk geo">REL</p><p class="z-mr">リラティブ</p><p class="z-ml">速さと向きだけを読む</p><p class="z-mt">ホットキュー・ループが使える。</p></article>
+      <article class="z-mode"><p class="z-mk geo">INT</p><p class="z-mr">インターナル</p><p class="z-ml">合図の音を無視する</p><p class="z-mt">盤を回しても曲は動かない。盤の終わりの逃げ道。</p></article>
+    </div>
+    <p class="z-note">2026年12月時点の情報です。</p>
+  </div>
+</section>
+
+<!-- CHAPTER 04: 8 WIRING PATTERNS -->
+<section class="wiring-sec" id="wiring" aria-label="8通りのつなぎ方">
+  <div class="sec-head sr">
+    <div>
+      <div class="sec-eyebrow"><span>04</span><i></i><span>Wiring Index</span></div>
+      <h2 class="sec-title">つなぎ方<sup class="cnt">8</sup></h2>
+    </div>
+  </div>
+
+  <!-- 4-column typographic picker -->
+  <nav class="pick sr" id="pick" aria-label="つなぎ方を選ぶ"></nav>
+
+  <!-- Unified stage with strictly locked ← → control bar -->
+  <div class="stage" id="stage" aria-label="選択中の配線図と詳細">
+    <div class="lesson-top">
+      <p class="lesson-eyebrow">ここで学ぶ</p>
+      <p class="lesson-progress"><span>見たつなぎ方</span><b class="geo" id="doneCount">0</b><i class="geo">/ 8</i><span class="lesson-bar" aria-hidden="true"><span id="doneBar"></span></span></p>
+    </div>
+    <div class="bar" id="bar">
+      <button class="nav-btn" id="prev" type="button" aria-label="前へ">
+        <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <line x1="25" y1="6" x2="2" y2="6"/>
+          <polyline points="7.5,1 1.5,6 7.5,11"/>
+        </svg>
+      </button>
+
+      <div class="bar-mid">
+        <div class="bar-title-group">
+          <span class="bar-pos" id="pos"></span>
+          <span class="bar-sep" aria-hidden="true"></span>
+          <span class="bar-cat" id="catBadge"></span>
+          <span class="bar-ttl" id="name"></span>
+          <span class="bar-when" id="barWhen"></span>
+        </div>
+        <div class="steps-rail" id="stepsRail" aria-label="ステップ位置"></div>
+      </div>
+
+      <button class="nav-btn" id="next" type="button" aria-label="次へ">
+        <svg viewBox="0 0 26 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+          <line x1="1" y1="6" x2="24" y2="6"/>
+          <polyline points="18.5,1 24.5,6 18.5,11"/>
+        </svg>
+      </button>
+    </div>
+
+    <main class="view" id="view">
+      <div class="fig-card">
+        <div class="fig-head">
+          <div class="fig-route">
+            <span class="fig-route-label" id="figLabel"></span>
+            <span id="lb"></span>
+          </div>
+          <div class="fig-actions">
+            <button class="fig-btn" id="replayBtn" type="button" aria-label="線が順番につながる動きをもう一回見る">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+              <span>もう一回見る</span>
+            </button>
+            <button class="fig-btn" id="zoomBtn" type="button" aria-label="配線図を拡大して見る">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              <span>拡大</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="fig-canvas" id="figCanvas">
+          <div class="fig-wrap" id="figWrap">
+            <img id="img" alt="">
+            <svg class="fig-overlay" id="figSvg" aria-hidden="true"></svg>
+          </div>
+        </div>
+
+        <div class="fig-foot">
+          <div class="sig-legend" id="sigLegend"></div>
+          <span class="fig-tip" id="figTip">手順や線を押すと、そこだけ強調されます</span>
+        </div>
+      </div>
+
+      <aside class="memo" id="memo">
+        <div class="tags" id="tags"></div>
+        <div class="when-box" id="whenBox" hidden>
+          <div class="when-label"><span class="ln geo">1</span>どんなときに使う？</div>
+          <p class="when-text" id="whenText"></p>
+        </div>
+        <dl id="info"></dl>
+        <button type="button" class="quiz-open" id="quizOpen">確かめる</button>
+        <div class="quiz" id="quiz" role="dialog" aria-label="確かめよう"></div>
+      </aside>
+    </main>
+  </div>
+</section>
+
+<!-- FOOTER & PHOTO CREDITS -->
+<footer class="site-footer" id="credits">
+  <div class="footer-in">
+    <div class="footer-top">
+      <p class="footer-title">DJのつなぎ方</p>
+      <p class="footer-note">CDJ-3000・DJM-A9・PLX-1000 — 製品写真に配線を描き足して構成しています。</p>
+    </div>
+
+    <details>
+      <summary>
+        <span>写真の出典・参考ガイド（26件）</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </summary>
+      <ul>
+        <li><a href="https://www.pioneerdj.com/en/product/dj-players-turntables/cdj-3000/" target="_blank" rel="noopener">CDJ-3000（Pioneer DJ）</a></li>
+        <li><a href="https://www.pioneerdj.com/en/product/dj-mixers/djm-a9/" target="_blank" rel="noopener">DJM-A9（Pioneer DJ）</a></li>
+        <li><a href="https://www.pioneerdj.com/en/product/dj-players-turntables/plx-1000/" target="_blank" rel="noopener">PLX-1000（Pioneer DJ）</a></li>
+        <li><a href="https://www.startech.com/en-at/cables/usb2cb2m" target="_blank" rel="noopener">USBケーブル（StarTech）</a></li>
+        <li><a href="https://www.startech.com/es-mx/cables/n6lpatch1mbl" target="_blank" rel="noopener">LANケーブル（StarTech）</a></li>
+        <li><a href="https://www.guitarcenter.com/Hosa/CRA-201-Dual-RCA-RCA-Cable-33-ft-1274034477538.gc" target="_blank" rel="noopener">RCAケーブル（Hosa）</a></li>
+        <li><a href="https://www.zzounds.com/item--HOSCRA201DJ" target="_blank" rel="noopener">GND付きRCA（Hosa）</a></li>
+        <li><a href="https://www.walmart.com/ip/25833923" target="_blank" rel="noopener">デジタルケーブル（Hosa）</a></li>
+        <li><a href="https://uk.farnell.com/netgear/gs105na/enet-sw-unmanaged-gbit-rj45x5/dp/3766529" target="_blank" rel="noopener">LANスイッチ（NETGEAR）</a></li>
+        <li><a href="https://www.globenewswire.com/news-release/2019/11/13/1946476/0/en/AMD-Radeon-Pro-5000M-Series-Mobile-GPUs-Bring-High-Performance-AMD-RDNA-Architecture-to-Apple-s-New-16-inch-MacBook-Pro.html" target="_blank" rel="noopener">PC写真（AMD）</a></li>
+        <li><a href="https://support.serato.com/hc/en-us/articles/115002472573-Using-Serato-DJ-CDJ-s-Media-players-with-HID-mode" target="_blank" rel="noopener">Serato HIDの公式ガイド</a></li>
+        <li><a href="https://support.serato.com/hc/en-us/articles/115002460194-Using-Serato-DJ-CD-Media-Players-with-DVS" target="_blank" rel="noopener">Serato DVSの公式ガイド</a></li>
+        <li><a href="https://cdn.rekordbox.com/files/20241203185031/rekordbox7.0.5_dvs_setup_guide_EN.pdf" target="_blank" rel="noopener">rekordbox DVSの公式ガイド</a></li>
+        <li><a href="https://support.alphatheta.com/ja/articles/4406128009497?product=4416175863961" target="_blank" rel="noopener">PRO DJ LINKの公式説明</a></li>
+        <li><a href="https://www.pioneerdj.com/en/product/dj-players-turntables/cdj-2000nxs2/" target="_blank" rel="noopener">CDJ-2000NXS2（Pioneer DJ）</a></li>
+        <li><a href="https://www.pioneerdj.com/en/product/mixer/archive/djm-900nxs2/black/specifications/" target="_blank" rel="noopener">DJM-900NXS2 仕様（Pioneer DJ）</a></li>
+        <li><a href="https://www.pioneerdj.com/en/product/mixer/djm-v10/black/specifications/" target="_blank" rel="noopener">DJM-V10 仕様（Pioneer DJ）</a></li>
+        <li><a href="https://serato.com/dj/hardware/pioneer-djm-a9" target="_blank" rel="noopener">DJM-A9 と Serato（Serato）</a></li>
+        <li><a href="https://www.pioneerdj.com/en/support/software-information/player/cdj-3000x/" target="_blank" rel="noopener">CDJ-3000 と Serato のHID（Pioneer DJ）</a></li>
+        <li><a href="https://support.serato.com/hc/en-us/articles/234760808-Absolute-Mode" target="_blank" rel="noopener">ABS・REL・INT（Serato）</a></li>
+        <li><a href="https://cdn.rekordbox.com/files/20260709200752/rekordbox7.2.16_dvs_setup_guide_EN.pdf" target="_blank" rel="noopener">rekordbox DVSガイド 7.2.16（ABSOLUTE・RELATIVE・INTERNAL）</a></li>
+        <li><a href="https://www.pioneerdj.com/en/product/mixer/djm-s11/black/specifications/" target="_blank" rel="noopener">DJM-S11 仕様（Pioneer DJ）</a></li>
+        <li><a href="https://www.pioneerdj.com/en/product/mixer/djm-s9/gold/specifications/" target="_blank" rel="noopener">DJM-S9 仕様（Pioneer DJ）</a></li>
+        <li><a href="https://www.pioneerdj.com/en/product/player/plx-1000/gold/specifications/" target="_blank" rel="noopener">PLX-1000 仕様（Pioneer DJ）</a></li>
+        <li><a href="https://rekordbox.com/" target="_blank" rel="noopener">rekordbox ロゴ（rekordbox.com）</a></li>
+        <li><a href="https://serato.com/" target="_blank" rel="noopener">Serato ロゴ（serato.com）</a></li>
+      </ul>
+    </details>
+    <p class="built-by"><span>Built by</span><a href="https://why3k.github.io/"><b>WHY3K</b></a></p>
+    <p class="unofficial">このページは非公式のガイドです。AlphaTheta・Pioneer DJ・Technics・Serato とは関係ありません。製品写真の権利は各社にあります。rekordbox・Serato の名前とロゴは各社の商標です。</p>
+  </div>
+</footer>
+
+
+<div class="zv" id="zv" hidden role="dialog" aria-modal="true" aria-label="写真を拡大">
+  <div class="zv-stage" id="zvStage"><img id="zvImg" alt=""></div>
+  <p class="zv-tip">押すと拡大・ドラッグで動かす</p>
+  <button type="button" class="zv-close" id="zvClose" aria-label="閉じる">閉じる</button>
+</div>
+<div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+<!-- FULL-SCREEN LIGHTBOX MODAL -->
+<div class="lb-modal" id="lbModal" role="dialog" aria-modal="true" aria-label="配線図の拡大表示">
+  <div class="lb-top">
+    <div class="lb-meta">
+      <span class="lb-title" id="lbTitle"></span>
+      <span class="lb-route" id="lbRoute"></span>
+    </div>
+    <button class="lb-close" id="lbClose" type="button" aria-label="閉じる">閉じる (Esc)</button>
+  </div>
+  <div class="lb-body" id="lbBody">
+    <div class="lb-stage">
+      <div class="lb-stage-inner">
+        <img id="lbImg" alt="">
+        <svg id="lbSvg" aria-hidden="true"></svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING GLOSSARY POPOVER -->
+<div class="term-pop" id="termPop" role="tooltip" hidden>
+  <div class="term-pop-head">
+    <span class="term-pop-title" id="termPopTitle"></span>
+    <span class="term-pop-read" id="termPopRead"></span>
+  </div>
+  <p class="term-pop-body" id="termPopBody"></p>
+</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const motionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isReducedMotion = () => motionMQ.matches;
+  const pad2 = n => String(n).padStart(2, '0');
+
+  /* ==========================================================================
+     NAV SCROLL STATE & QUIET SCROLL REVEAL
+     ========================================================================== */
+  const siteNav = $('siteNav');
+  function syncNavBar() {
+    const heroH = $('top').offsetHeight;
+    siteNav.classList.toggle('is-scrolled', window.scrollY > Math.max(40, heroH - 90));
+  }
+  window.addEventListener('scroll', syncNavBar, { passive: true });
+  syncNavBar();
+
+  const revealEls = [...document.querySelectorAll('.sr')];
+  /* 並んだものに順番の番号をつける */
+  if (!isReducedMotion()) {
+    document.documentElement.classList.add('mx');
+    document.querySelectorAll('.k-rows, .k-cables, .k-words').forEach(list => {
+      [...list.children].forEach((el, i) => { el.classList.add('st-item'); el.style.setProperty('--i', i); });
+    });
+    /* 読んだ量の線・写真のゆっくりした動き・暗い帯の広がり */
+    const frames = [...document.querySelectorAll('.gear-frame img')];
+    const band = document.querySelector('.wiring-sec');
+    let ticking = false;
+    const onScroll = () => {
+      ticking = false;
+      const vh = innerHeight, max = document.documentElement.scrollHeight - vh;
+      $('scrollLine').style.setProperty('--sp', max > 0 ? (scrollY / max).toFixed(4) : 0);
+      frames.forEach(img => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const c = (r.top + r.height / 2 - vh / 2) / vh;
+        img.style.setProperty('--py', (c * -28).toFixed(1) + 'px');
+      });
+      if (band) {
+        const t = band.getBoundingClientRect().top;
+        const p = Math.min(1, Math.max(0, (vh - t) / (vh * 0.6)));
+        band.style.setProperty('--wp', p.toFixed(3));
+        band.classList.toggle('is-clip', p < 1);
+      }
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+  }
+  if (isReducedMotion() || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('is-in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  /* ==========================================================================
+     HERO QUIET SLIDESHOW (CDJ-3000 -> DJM-A9 -> PLX-1000)
+     ========================================================================== */
+  const slides = [...document.querySelectorAll('.hero-slide')];
+  const slideBtns = [...document.querySelectorAll('.hero-slide-btn')];
+  let slideIdx = 0;
+  let slideTimer = null;
+
+  function setHeroSlide(idx) {
+    slideIdx = (idx + slides.length) % slides.length;
+    slides.forEach((el, i) => el.classList.toggle('is-active', i === slideIdx));
+    slideBtns.forEach((el, i) => el.classList.toggle('is-active', i === slideIdx));
+  }
+
+  slideBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      setHeroSlide(Number(btn.dataset.go));
+      restartHeroTimer();
+    });
+  });
+
+  function restartHeroTimer() {
+    clearInterval(slideTimer);
+    if (!isReducedMotion()) {
+      slideTimer = setInterval(() => setHeroSlide(slideIdx + 1), 6200);
+    }
+  }
+  restartHeroTimer();
+
+  /* ==========================================================================
+     GLOSSARY: 中学生でも分かる短い用語解説
+     ========================================================================== */
+  const GLOSSARY = {
+    'LINE': {
+      title: 'LINE（ライン）',
+      read: '通常の音の入口',
+      desc: 'CDJなど、ふつうの大きさの音楽信号を受け取る入口です。DJM-A9の上にある入力つまみを「LINE」に合わせて使います。'
+    },
+    'PHONO': {
+      title: 'PHONO（フォノ）',
+      read: 'レコード専用の入口',
+      desc: 'レコードプレーヤー専用の入口です。レコードの針が拾うとても小さな音を、聴こえる大きさに持ち上げます。'
+    },
+    'DIGITAL': {
+      title: 'DIGITAL（デジタル）',
+      read: 'デジタル音の入口・出口',
+      desc: '音を電気の波ではなく「数字のデータ」のまま送る端子です。途中で音が劣化しにくく、ノイズが入りにくいのが特長です。'
+    },
+    'USB A': {
+      title: 'USB A（ユーエスビー エー）',
+      read: 'A9上面のPC用入口',
+      desc: 'DJM-A9の上面・フタの中にある「A側」のPC接続口です。PCで流す音をミキサーから鳴らすときに、入力つまみを「USB A」にします。'
+    },
+    'LINK': {
+      title: 'LINK（リンク）',
+      read: 'LANでつなぐ口',
+      desc: 'CDJやミキサーをLANケーブルでつなぐ差し込み口です。1本のUSBメモリーの曲を別のCDJで読み込んだり、テンポ情報を共有できます。'
+    },
+    'HID': {
+      title: 'HID（エイチアイディー）',
+      read: 'CDJをリモコンにする方法',
+      desc: 'CDJをPC用DJソフトのリモコンとして使うつなぎ方です。USBでつなぐと、CDJのボタンや円盤でPCの曲を直接操作できます。'
+    },
+    'DVS': {
+      title: 'DVS（ディーブイエス）',
+      read: '合図の音でPCの曲を操る',
+      desc: '「ピー」という特別な合図の音（制御音）をCDJやレコードで鳴らし、その回転や動きに合わせてPCのDJソフトの曲を操る仕組みです。'
+    },
+    'LINK EXPORT': {
+      title: 'LINK EXPORT（リンク エクスポート）',
+      read: 'PCの曲をLANで送る機能',
+      desc: 'PCに入っている曲を、USBメモリーにコピーしなくてもLANケーブル経由でCDJへ直接送って再生できる機能です。'
+    },
+    'SIGNAL GND': {
+      title: 'アース線（SIGNAL GND）',
+      read: '雑音を防ぐ細い線',
+      desc: 'レコードプレーヤーから出る「ブーン」という雑音を防ぐための細い線です。DJM-A9背面の「SIGNAL GND」のネジに挟んで止めます。'
+    },
+    'RCA': {
+      title: 'RCA（アールシーエー）',
+      read: '赤と白の音声ケーブル',
+      desc: '赤（右の音）と白（左の音）の丸いプラグがついた、音楽機材でいちばん定番のケーブルです。'
+    },
+    '同軸デジタル': {
+      title: '同軸デジタルケーブル',
+      read: 'デジタル音声用の線',
+      desc: '音をデジタルデータのまま送る専用ケーブルです。先端の形はRCAに似ていますが、1本で左右の音をまとめて送れます。'
+    },
+    'LAN': {
+      title: 'LANケーブル',
+      read: 'データ通信用の線',
+      desc: 'パソコンやインターネットでも使う四角いツメ付きのケーブルです。曲データの共有やPCからの送信に使います。'
+    },
+    'LANスイッチ': {
+      title: 'LANスイッチ',
+      read: 'LANの分岐ボックス',
+      desc: '複数のLANケーブルを1つにつなぐ小さな箱です。PCと2台のCDJなど、3台以上をLANでつなぐときに使います。'
+    },
+    '制御WAV': {
+      title: '制御WAV（せいぎょワブ）',
+      read: 'DVS用の合図の音データ',
+      desc: 'CDJでDVSを使うときに流す、特別な「ピー」という音のデータです。この音の進み方をPCが読み取って曲を動かします。'
+    },
+    '制御盤': {
+      title: '制御盤（コントロールバイナル）',
+      read: 'DVS用の特別なレコード',
+      desc: '音楽ではなく「ピー」という合図の音が刻まれたレコード盤です。手で回したり止めたりすると、PCの中の曲が同じように動きます。'
+    },
+    'AUDIO OUT': {
+      title: 'AUDIO OUT（オーディオ アウト）',
+      read: '音を出す出口',
+      desc: 'CDJから音楽の信号を外へ出すための赤と白の差し込み口です。ここからミキサーの「LINE」へつなぎます。'
+    },
+    'CH1': {
+      title: 'CH1 / CH2（チャンネル 1・2）',
+      read: 'ミキサーの音の列',
+      desc: 'ミキサーにある音を受け取る列の番号です。ふつう左の機械をCH1、右の機械をCH2につなぎます。'
+    }
+  };
+
+  const TERM_RULES = [
+    ['LINK EXPORT', 'LINK EXPORT'],
+    ['SIGNAL GND', 'SIGNAL GND'],
+    ['アース線（灰色）', 'SIGNAL GND'],
+    ['アース線', 'SIGNAL GND'],
+    ['GND付きRCA', 'SIGNAL GND'],
+    ['GND', 'SIGNAL GND'],
+    ['AUDIO OUT', 'AUDIO OUT'],
+    ['DIGITAL OUT', 'DIGITAL'],
+    ['DIGITAL IN', 'DIGITAL'],
+    ['DIGITAL', 'DIGITAL'],
+    ['同軸デジタルケーブル', '同軸デジタル'],
+    ['同軸デジタル', '同軸デジタル'],
+    ['USB A', 'USB A'],
+    ['LANスイッチ', 'LANスイッチ'],
+    ['LANケーブル', 'LAN'],
+    ['LAN', 'LAN'],
+    ['PHONO', 'PHONO'],
+    ['LINE', 'LINE'],
+    ['LINK', 'LINK'],
+    ['HID', 'HID'],
+    ['DVS', 'DVS'],
+    ['制御WAV', '制御WAV'],
+    ['制御音', '制御WAV'],
+    ['制御盤', '制御盤'],
+    ['RCA', 'RCA'],
+    ['CH1', 'CH1'],
+    ['CH2', 'CH1']
+  ];
+
+  const TERM_REGEX = new RegExp(
+    TERM_RULES.map(([p]) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
+    'g'
+  );
+  const TERM_MAP = Object.fromEntries(TERM_RULES);
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function markupTerms(text) {
+    return escapeHtml(text).replace(TERM_REGEX, match => {
+      const key = TERM_MAP[match];
+      return `<button type="button" class="term" data-term="${key}">${match}</button>`;
+    });
+  }
+
+  /* ==========================================================================
+     QUIET MINERAL SIGNAL PALETTE & EMBEDDED COORDINATES (from 配線の座標.json)
+     ========================================================================== */
+  const SIG = {
+    music:   { color: '#366858', label: '曲の音（RCA）' },
+    audio:   { color: '#3A5A78', label: 'デジタル / PCの音' },
+    control: { color: '#684E6E', label: '操作の合図（USB）' },
+    tone:    { color: '#9E5E38', label: '制御音（合図の音）' },
+    lan:     { color: '#3F6870', label: 'LAN通信（曲データ）' },
+    gnd:     { color: '#7E7F79', label: 'アース線（雑音防止）' }
+  };
+
+  const OVERLAYS = {
+    '01': {
+      w: 1600, h: 1040, yOff: 140, kind: 'intro',
+      spots: [
+        { step: 1, x: 364.9, y: 423.1, r: 30, k: 'music' },
+        { step: 1, x: 464.7, y: 423.1, r: 30, k: 'audio' },
+        { step: 2, x: 660.6, y: 421.2, r: 30, k: 'lan' },
+        { step: 2, x: 903.5, y: 421.2, r: 30, k: 'control' },
+        { step: 3, x: 1123.1, y: 878.7, r: 29, k: 'music' },
+        { step: 3, x: 975.9, y: 878.7, r: 29, k: 'music' },
+        { step: 3, x: 1074.6, y: 878.7, r: 29, k: 'tone' },
+        { step: 3, x: 926.5, y: 878.7, r: 29, k: 'tone' },
+        { step: 3, x: 1235.6, y: 1025.9, r: 21, k: 'audio' },
+        { step: 3, x: 1180.7, y: 1025.9, r: 21, k: 'audio' }
+      ]
+    },
+    '02': {
+      w: 1600, h: 1040, yOff: 140, kind: 'intro',
+      spots: [
+        { step: 1, x: 193.6, y: 434.3, r: 60, k: 'audio' }
+      ],
+      boxes: [
+        { step: 2, x: 130, y: 905, w: 310, h: 350, k: 'control' },
+        { step: 2, x: 610, y: 905, w: 310, h: 350, k: 'music' },
+        { step: 2, x: 1090, y: 905, w: 310, h: 350, k: 'lan' },
+        { step: 2, x: 1495, y: 905, w: 455, h: 350, k: 'tone' }
+      ]
+    },
+    '03': {
+      w: 1600, h: 876, yOff: 145, kind: 'wire',
+      routes: [
+        { step: 1, k: 'music', a: true, b: false, p: [[300,530],[300,480],[680,480],[930,480],[930,530]] },
+        { step: 2, k: 'music', a: true, b: false, p: [[1630,530],[1630,480],[1300,480],[1070,480],[1070,530]] }
+      ],
+      nodes: [
+        { step: 1, x: 300, y: 530, k: 'music', r: 21 },
+        { step: 1, x: 930, y: 530, k: 'music', r: 21 },
+        { step: 2, x: 1630, y: 530, k: 'music', r: 21 },
+        { step: 2, x: 1070, y: 530, k: 'music', r: 21 }
+      ]
+    },
+    '04': {
+      w: 1600, h: 876, yOff: 145, kind: 'wire',
+      routes: [
+        { step: 1, k: 'audio', a: true, b: false, p: [[300,530],[300,480],[680,480],[930,480],[930,530]] },
+        { step: 2, k: 'audio', a: true, b: false, p: [[1630,530],[1630,480],[1300,480],[1070,480],[1070,530]] }
+      ],
+      nodes: [
+        { step: 1, x: 300, y: 530, k: 'audio', r: 21 },
+        { step: 1, x: 930, y: 530, k: 'audio', r: 21 },
+        { step: 2, x: 1630, y: 530, k: 'audio', r: 21 },
+        { step: 2, x: 1070, y: 530, k: 'audio', r: 21 }
+      ]
+    },
+    '05': {
+      w: 1600, h: 876, yOff: 145, kind: 'wire',
+      routes: [
+        { step: 1, k: 'music', a: true, b: false, p: [[300,530],[300,480],[680,480],[930,480],[930,530]] },
+        { step: 2, k: 'music', a: true, b: false, p: [[1630,530],[1630,480],[1300,480],[1070,480],[1070,530]] },
+        { step: 3, k: 'lan', a: true, b: true, p: [[440,530],[440,440],[630,440],[630,340],[1370,340],[1370,440],[1770,440],[1770,530]] }
+      ],
+      nodes: [
+        { step: 1, x: 300, y: 530, k: 'music', r: 21 },
+        { step: 1, x: 930, y: 530, k: 'music', r: 21 },
+        { step: 2, x: 1630, y: 530, k: 'music', r: 21 },
+        { step: 2, x: 1070, y: 530, k: 'music', r: 21 }
+      ]
+    },
+    '10': {
+      w: 1600, h: 876, yOff: 145, kind: 'wire',
+      routes: [
+        { step: 1, k: 'music', a: true, b: false, p: [[300,530],[300,480],[680,480],[930,480],[930,530]] },
+        { step: 2, k: 'music', a: true, b: false, p: [[1630,530],[1630,480],[1300,480],[1070,480],[1070,530]] },
+        { step: 3, k: 'lan', a: true, b: false, p: [[1180,285],[1220,285]] },
+        { step: 3, k: 'lan', a: true, b: true, p: [[1260,320],[1260,398],[650,398],[450,398],[450,530]] },
+        { step: 3, k: 'lan', a: true, b: true, p: [[1400,320],[1400,405],[1790,405],[1790,530]] }
+      ],
+      nodes: [
+        { step: 1, x: 300, y: 530, k: 'music', r: 21 },
+        { step: 1, x: 930, y: 530, k: 'music', r: 21 },
+        { step: 2, x: 1630, y: 530, k: 'music', r: 21 },
+        { step: 2, x: 1070, y: 530, k: 'music', r: 21 }
+      ]
+    },
+    '06': {
+      w: 1600, h: 876, yOff: 145, kind: 'wire',
+      routes: [
+        { step: 1, k: 'control', revK: 'control', a: true, b: true, p: [[470,530],[470,450],[660,450],[660,320],[820,320]] },
+        { step: 2, k: 'control', revK: 'control', a: true, b: true, p: [[1780,530],[1780,450],[1340,450],[1340,320],[1180,320]] },
+        { step: 3, k: 'audio', a: true, b: false, p: [[825,375],[715,375],[715,570],[800,570]] }
+      ],
+      nodes: [
+        { step: 1, x: 470, y: 530, k: 'control', r: 21 },
+        { step: 2, x: 1780, y: 530, k: 'control', r: 21 },
+        { step: 3, x: 800, y: 570, k: 'audio', r: 21 }
+      ]
+    },
+    '07': {
+      w: 1600, h: 876, yOff: 145, kind: 'wire',
+      routes: [
+        { step: 1, k: 'tone', a: true, b: false, p: [[300,530],[300,480],[680,480],[930,480],[930,530]] },
+        { step: 2, k: 'tone', a: true, b: false, p: [[1630,530],[1630,480],[1300,480],[1070,480],[1070,530]] },
+        { step: 3, k: 'tone', revK: 'audio', a: true, b: true, p: [[800,570],[715,570],[715,340],[825,340]] }
+      ],
+      nodes: [
+        { step: 1, x: 300, y: 530, k: 'tone', r: 21 },
+        { step: 1, x: 930, y: 530, k: 'tone', r: 21 },
+        { step: 2, x: 1630, y: 530, k: 'tone', r: 21 },
+        { step: 2, x: 1070, y: 530, k: 'tone', r: 21 },
+        { step: 3, x: 800, y: 570, k: 'audio', r: 21 }
+      ]
+    },
+    '08': {
+      w: 1600, h: 876, yOff: 145, kind: 'wire',
+      routes: [
+        { step: 1, k: 'music', a: true, b: false, p: [[300,565],[300,480],[680,480],[930,480],[930,530]] },
+        { step: 1, k: 'gnd', a: false, b: false, p: [[330,565],[330,510],[910,510]] },
+        { step: 2, k: 'music', a: true, b: false, p: [[1630,565],[1630,480],[1300,480],[1070,480],[1070,530]] },
+        { step: 2, k: 'gnd', a: false, b: false, p: [[1655,565],[1655,510],[1120,510]] }
+      ],
+      nodes: [
+        { step: 1, x: 300, y: 565, k: 'music', r: 21 },
+        { step: 1, x: 930, y: 530, k: 'music', r: 21 },
+        { step: 2, x: 1630, y: 565, k: 'music', r: 21 },
+        { step: 2, x: 1070, y: 530, k: 'music', r: 21 }
+      ]
+    },
+    '09': {
+      w: 1600, h: 876, yOff: 145, kind: 'wire',
+      routes: [
+        { step: 1, k: 'tone', a: true, b: false, p: [[300,565],[300,480],[680,480],[930,480],[930,530]] },
+        { step: 1, k: 'gnd', a: false, b: false, p: [[330,565],[330,510],[910,510]] },
+        { step: 2, k: 'tone', a: true, b: false, p: [[1630,565],[1630,480],[1300,480],[1070,480],[1070,530]] },
+        { step: 2, k: 'gnd', a: false, b: false, p: [[1655,565],[1655,510],[1120,510]] },
+        { step: 3, k: 'tone', revK: 'audio', a: true, b: true, p: [[800,570],[715,570],[715,340],[825,340]] }
+      ],
+      nodes: [
+        { step: 1, x: 300, y: 565, k: 'tone', r: 21 },
+        { step: 1, x: 930, y: 530, k: 'tone', r: 21 },
+        { step: 2, x: 1630, y: 565, k: 'tone', r: 21 },
+        { step: 2, x: 1070, y: 530, k: 'tone', r: 21 },
+        { step: 3, x: 800, y: 570, k: 'audio', r: 21 }
+      ]
+    }
+  };
+
+  /* ==========================================================================
+     CONNECTION DATA (All factual details preserved intact)
+     ========================================================================== */
+  const G = [
+    {
+      g: 'CDJだけ',
+      items: [
+        {
+          id: 'usb', img: '03', name: 'USBメモリーで再生', r: 'CDJ → A9',
+          pc: false, input: 'LINE',
+          when: 'いちばん基本。PCを持たず、曲を入れたUSBメモリーだけでDJをするとき。',
+          how: 'CDJのAUDIO OUT → A9のLINE（左CH1・右CH2）',
+          steps: [
+            { no: '①', k: 'music', main: '左のCDJ → A9のCH1（LINE）をRCAでつなぐ', sub: '左のCDJの曲の音をミキサーへ送ります' },
+            { no: '②', k: 'music', main: '右のCDJ → A9のCH2（LINE）をRCAでつなぐ', sub: '右のCDJの曲の音をミキサーへ送ります' }
+          ],
+          need: ['RCA ×2', '曲入りUSBメモリー']
+        },
+        {
+          id: 'digital', img: '04', name: 'デジタルでつなぐ', r: 'CDJ → A9（デジタル）',
+          pc: false, input: 'DIGITAL',
+          when: 'PCなしで、CDJからミキサーへデジタル信号のまま音を送ってつなぐとき。',
+          how: 'CDJのDIGITAL OUT → A9のDIGITAL IN（左1・右2）',
+          steps: [
+            { no: '①', k: 'audio', main: '左のCDJのDIGITAL OUT → A9のDIGITAL IN 1', sub: '同軸デジタルケーブルで左の曲を送ります' },
+            { no: '②', k: 'audio', main: '右のCDJのDIGITAL OUT → A9のDIGITAL IN 2', sub: '同軸デジタルケーブルで右の曲を送ります' }
+          ],
+          need: ['同軸デジタルケーブル ×2']
+        },
+        {
+          id: 'lan', img: '05', name: 'USBメモリー1本を共有', r: 'CDJ ⇔ CDJ → A9',
+          pc: false, input: 'LINE',
+          when: '曲入りUSBメモリーが1本しかないとき。2台のCDJで曲を分け合えます。',
+          how: 'CDJ同士をLANでつなぐ＋音はRCAでA9へ',
+          steps: [
+            { no: '①', k: 'music', main: '左のCDJ → A9のCH1（LINE）をRCAでつなぐ', sub: '左の曲の音をミキサーへ送ります' },
+            { no: '②', k: 'music', main: '右のCDJ → A9のCH2（LINE）をRCAでつなぐ', sub: '右の曲の音をミキサーへ送ります' },
+            { no: '③', k: 'lan', main: '左右のCDJのLINK同士をLANケーブルでつなぐ', sub: '左に差したUSB1本の曲を、右のCDJからも選べます' }
+          ],
+          need: ['LAN ×1', 'RCA ×2', '曲入りUSBメモリー ×1']
+        }
+      ]
+    },
+    {
+      g: 'PCを使う',
+      items: [
+        {
+          id: 'export', img: '10', name: 'PCの曲をLANで送る', sub: 'LINK EXPORT', r: 'PC → CDJ → A9',
+          pc: true, input: 'LINE',
+          when: '曲をUSBに書き出さず、PCに入れたままCDJから選んで再生したいとき。',
+          how: 'PC・CDJをLANスイッチでつなぐ＋音はRCAでA9へ',
+          steps: [
+            { no: '①', k: 'music', main: '左のCDJ → A9のCH1（LINE）をRCAでつなぐ', sub: 'CDJで再生した左の音をミキサーへ送ります' },
+            { no: '②', k: 'music', main: '右のCDJ → A9のCH2（LINE）をRCAでつなぐ', sub: 'CDJで再生した右の音をミキサーへ送ります' },
+            { no: '③', k: 'lan', main: 'PCと左右のCDJをLANスイッチ経由でLAN接続', sub: 'rekordboxはEXPORTモードにする' }
+          ],
+          need: ['LAN ×3', 'LANスイッチ', 'RCA ×2']
+        },
+        {
+          id: 'hid', img: '06', name: 'CDJをPCのリモコンに', sub: 'HID', r: 'CDJ ⇔ PC → A9',
+          pc: true, input: 'USB A',
+          when: 'PCのDJソフトで曲を流し、CDJのボタンや円盤で直接操作したいとき。',
+          how: 'CDJ ⇔ PC、PC → A9 を全部USBで',
+          steps: [
+            { no: '①', k: 'control', main: '左のCDJ ⇔ PC をUSBケーブルでつなぐ', sub: '操作はPCへ、曲の情報はCDJの画面へ' },
+            { no: '②', k: 'control', main: '右のCDJ ⇔ PC をUSBケーブルでつなぐ', sub: '右も同じく行き来する' },
+            { no: '③', k: 'audio', main: 'PC → A9上面のUSB A をUSBケーブルでつなぐ', sub: 'PCで再生した曲の音をミキサーへ送ります' }
+          ],
+          need: ['USB C-B ×3', 'PCの空きUSB ×3']
+        },
+        {
+          id: 'dvs', img: '07', name: 'CDJでPCの曲を動かす', sub: 'DVS', r: 'CDJ → A9 ⇔ PC',
+          pc: true, input: 'USB A',
+          when: 'CDJで鳴らす特別な合図の音（制御WAV）を使って、PCの曲を操作したいとき。',
+          how: 'CDJ → A9はRCA、A9 ⇔ PCはUSB1本',
+          steps: [
+            { no: '①', k: 'tone', main: '左のCDJ → A9のCH1 をRCAでつなぐ', sub: 'CDJで再生した制御音をミキサーへ送ります' },
+            { no: '②', k: 'tone', main: '右のCDJ → A9のCH2 をRCAでつなぐ', sub: '右のCDJの制御音もミキサーへ送ります' },
+            { no: '③', k: 'audio', main: 'A9上面のUSB A ⇔ PC をUSBケーブル1本でつなぐ', sub: '行き（A9→PC）は制御音、帰り（PC→A9）は曲の音です' }
+          ],
+          need: ['RCA ×2', 'USB ×1', '制御WAV入りUSBメモリー']
+        }
+      ]
+    },
+    {
+      g: 'レコード',
+      items: [
+        {
+          id: 'vinyl', img: '08', name: 'レコードをそのまま鳴らす', r: 'ターンテーブル → A9',
+          pc: false, input: 'PHONO',
+          when: '本物のレコード盤と針を使って、そのまま音楽を流してDJをするとき。',
+          how: 'ターンテーブル → A9のPHONO＋アース線（灰色）',
+          steps: [
+            { no: '①', k: 'music', main: '左ターンテーブル → A9のCH1（PHONO）＋アース線', sub: 'レコードの音を送り、アース線（SIGNAL GND）で雑音を防ぎます' },
+            { no: '②', k: 'music', main: '右ターンテーブル → A9のCH2（PHONO）＋アース線', sub: '右側も同じくRCAとアース線をつなぎます' }
+          ],
+          need: ['GND付きRCA ×2']
+        },
+        {
+          id: 'vinyldvs', img: '09', name: 'レコードでPCの曲を動かす', sub: 'DVS', r: 'ターンテーブル → A9 ⇔ PC',
+          pc: true, input: 'USB A',
+          when: '本物のレコードを触る感覚のまま、中身はPCの曲を操作して流したいとき。',
+          how: 'ターンテーブル → A9のPHONO、A9 ⇔ PCはUSB1本',
+          steps: [
+            { no: '①', k: 'tone', main: '左ターンテーブル → A9のCH1（PHONO）＋アース線', sub: '制御盤の合図の音を送り、アース線をつなぎます' },
+            { no: '②', k: 'tone', main: '右ターンテーブル → A9のCH2（PHONO）＋アース線', sub: '右側も同じく制御音とアース線をつなぎます' },
+            { no: '③', k: 'audio', main: 'A9上面のUSB A ⇔ PC をUSBケーブル1本でつなぐ', sub: '行き（A9→PC）は制御音、帰り（PC→A9）は曲の音です' }
+          ],
+          need: ['GND付きRCA ×2', 'USB ×1', '制御盤']
+        }
+      ]
+    }
+  ];
+
+  const all = [];
+  let k = 0;
+  let introCount = 0;
+  for (const g of G) {
+    for (const i of g.items) {
+      const intro = g.g === 'はじめに';
+      all.push({
+        ...i,
+        g: g.g,
+        intro,
+        no: intro ? null : ++k,
+        introNo: intro ? ++introCount : null
+      });
+    }
+  }
+  const N = k;
+  const INTRO_N = introCount;
+
+  /* ==========================================================================
+     GEAR JUMP & SOUND FLOW CONTROLS
+     ========================================================================== */
+  document.querySelectorAll('[data-go]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      $(btn.dataset.go).scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = all.findIndex(s => s.id === btn.dataset.jump);
+      if (idx >= 0) {
+        show(idx, true);
+        $('stage').scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* 学習パネル：確かめよう・見た数 */
+  const DONE = new Set();
+  const INPUTS = ['LINE', 'PHONO', 'DIGITAL', 'USB A'];
+  function renderLesson(s) {
+    const q = $('quiz');
+    $('stage').classList.remove('quiz-on');
+    $('quizOpen').hidden = !s.input;
+    if (!s.input) { q.innerHTML = ''; return; }
+    DONE.add(s.id);
+    $('doneCount').textContent = DONE.size;
+    $('doneBar').style.width = (DONE.size / 8 * 100) + '%';
+    document.querySelectorAll('#pick .pk').forEach(b => b.classList.toggle('is-done', DONE.has(b.dataset.id)));
+    const qs = [
+      { k: 'in', q: 'ミキサーの入力つまみは、どれに合わせる？', opts: INPUTS, a: s.input, why: '',
+        fig: `<figure class="qz-fig"><img class="zoomable" src="photos/knob_input.webp" alt="DJM-A9のチャンネル1・2のいちばん上にある入力つまみ"><figcaption>各チャンネルのいちばん上のつまみ（丸の所）。ケーブルを差した入口に合わせないと音が出ません。USB A は <b>PCのマーク＋A</b> の位置です。</figcaption></figure>` },
+      { k: 'lv', q: '曲を流したら、チャンネルのメーターがいちばん上の赤まで光った。どうする？', opts: ['TRIMを下げる', 'MASTERを上げる', 'そのまま'], a: 'TRIMを下げる', why: '',
+        fig: `<figure class="qz-fig is-two"><img class="zoomable" src="photos/knob_trim.webp" alt="DJM-A9のTRIMつまみとチャンネルのメーター"><img class="zoomable" src="photos/knob_master.webp" alt="DJM-A9のMASTER LEVELつまみとCLIPランプ"><figcaption><b>TRIM</b>＝チャンネルごとの音の大きさ。<b>MASTER LEVEL</b>＝全体の大きさ。<br>どちらもメーターは <b>0のあたりまで</b>。赤（CLIP）を光らせると、音が割れた悪い状態のまま先へ送ってしまいます。</figcaption></figure>` }
+    ];
+    q.innerHTML = `<div class="quiz-head"><span><span class="ln geo">3</span>確かめよう</span><button type="button" class="quiz-close" id="quizClose">図に戻る</button></div>` + qs.map((x, i) => `
+      <div class="qz" data-a="${x.a}" data-why="${x.why}">
+        <p class="qz-q"><span class="geo">Q${i + 1}</span>${x.q}</p>${x.fig || ''}
+        <div class="qz-opts">${x.opts.map(o => `<button type="button" class="qz-o${o.length > 3 ? '' : ' geo'}" data-v="${o}">${o}</button>`).join('')}</div>
+        <p class="qz-r" aria-live="polite"></p>
+      </div>`).join('');
+  }
+  $('quizOpen').addEventListener('click', () => $('stage').classList.add('quiz-on'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $('stage').classList.remove('quiz-on'); });
+  $('quiz').addEventListener('click', e => {
+    if (e.target.closest('.quiz-close')) { $('stage').classList.remove('quiz-on'); return; }
+    const b = e.target.closest('.qz-o'); if (!b) return;
+    const box = b.closest('.qz'), ok = b.dataset.v === box.dataset.a;
+    box.querySelectorAll('.qz-o').forEach(o => { o.classList.remove('is-ok', 'is-ng'); });
+    b.classList.add(ok ? 'is-ok' : 'is-ng');
+    if (!ok) box.querySelector(`.qz-o[data-v="${box.dataset.a}"]`).classList.add('is-ok');
+    box.querySelector('.qz-r').textContent = ok ? '正解！' : `ちがいます。正解は「${box.dataset.a}」。`;
+    box.classList.toggle('is-answered', true);
+  });
+
+  /* 写真のズーム */
+  (() => {
+    const zv = $('zv'), st = $('zvStage'), im = $('zvImg');
+    let z = 1, x = 0, y = 0, drag = null, moved = false;
+    const apply = () => { im.style.transform = `translate(${x}px, ${y}px) scale(${z})`; zv.classList.toggle('is-zoomed', z > 1); };
+    const open = (src, alt) => { im.src = src; im.alt = alt || ''; z = 1; x = 0; y = 0; apply(); zv.hidden = false; document.body.style.overflow = 'hidden'; };
+    const close = () => { zv.hidden = true; document.body.style.overflow = ''; };
+    document.addEventListener('click', e => {
+      const t = e.target.closest('img.zoomable');
+      if (t && !zv.contains(t)) { e.preventDefault(); open(t.currentSrc || t.src, t.alt); }
+    });
+    $('zvClose').onclick = close;
+    document.addEventListener('keydown', e => { if (!zv.hidden && e.key === 'Escape') close(); });
+    st.addEventListener('pointerdown', e => { drag = { sx: e.clientX, sy: e.clientY, x, y, onImg: e.target === im }; moved = false; try { st.setPointerCapture(e.pointerId); } catch (_) {} });
+    st.addEventListener('pointermove', e => {
+      if (!drag || z === 1) return;
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      x = drag.x + dx; y = drag.y + dy; apply();
+    });
+    st.addEventListener('pointerup', e => {
+      if (drag && !moved) {
+        if (!drag.onImg && z === 1) { close(); drag = null; return; }
+        if (z === 1) {
+          const r = im.getBoundingClientRect(); z = 2.6;
+          x = (r.left + r.width / 2 - e.clientX) * (z - 1); y = (r.top + r.height / 2 - e.clientY) * (z - 1);
+        } else { z = 1; x = 0; y = 0; }
+        apply();
+      }
+      drag = null;
+    });
+    st.addEventListener('wheel', e => { e.preventDefault(); z = Math.min(5, Math.max(1, z * (e.deltaY < 0 ? 1.15 : 0.87))); if (z === 1) { x = 0; y = 0; } apply(); }, { passive: false });
+  })();
+
+  /* 機材図鑑 */
+  const Z = [
+    { kind: 'CDJ', label: 'CDJ', models: [
+      { id: 'cdj3000x', name: 'CDJ-3000X', role: 'CDJ-3000の後継', photo: 'photos/cdj3000x_angle.webp', rear: 'photos/cdj3000x_rear.webp', shape: 'cdj',
+        ports: ['AUDIO OUT（RCA）', 'DIGITAL OUT（同軸）', 'LINK（LAN）', 'PC用USB（Type-C）'],
+        rb: 'USBメモリー・LINK EXPORT・リモコン。Wi-Fiでクラウドの曲も。',
+        se: 'リモコン（HID）で使える。音はミキサーから。',
+        diff: 'つなぎ方はCDJ-3000と同じ。PC用USBがType-Cに。', uses: 'usb digital lan export hid dvs' },
+      { id: 'cdj3000', name: 'CDJ-3000', role: 'いまのブースの定番', photo: 'photos/cdj_angle.webp', rear: 'photos/back_cdj.webp', shape: 'cdj',
+        ports: ['AUDIO OUT（RCA）', 'DIGITAL OUT（同軸）', 'LINK（LAN）', 'PC用USB（Type-B）'],
+        rb: 'USBメモリー・LINK EXPORT・リモコン、全部できる。',
+        se: 'リモコン（HID）で使える。音はミキサーから。',
+        diff: 'このページの配線図はこの機種。', uses: 'usb digital lan export hid dvs' },
+      { id: 'cdj2000', name: 'CDJ-2000NXS2', role: 'ひとつ前の世代', photo: 'photos/cdj2000_angle.webp', rear: 'photos/cdj2000_rear.webp', shape: 'cdj',
+        ports: ['AUDIO OUT（RCA）', 'DIGITAL OUT（同軸）', 'LINK（LAN）', 'PC用USB'],
+        rb: 'CDJ-3000と同じ。',
+        se: 'リモコン（HID）で使える（本体Ver.1.55以降）。',
+        diff: 'つなぎ方はCDJ-3000と同じ。', uses: 'usb digital lan export hid dvs' }
+    ]},
+    { kind: 'ミキサー', label: 'ミキサー', models: [
+      { id: 'a9', name: 'DJM-A9', role: '4ch。いまの定番', photo: 'photos/djm_angle.webp', rear: 'photos/back_djm.webp', shape: 'mixer',
+        ports: ['LINE', 'PHONO', 'DIGITAL IN', 'SIGNAL GND', 'PC用USB（上面）'],
+        rb: 'DVSは有料プラン（Core以上）。',
+        se: 'DVSは別ライセンス。',
+        diff: 'このページの配線図はこの機種。', uses: 'usb digital lan export hid dvs vinyl vinyldvs' },
+      { id: 'm900', name: 'DJM-900NXS2', role: '4ch。ひとつ前の定番', photo: 'photos/m900_angle.webp', rear: 'photos/m900_rear.webp', shape: 'mixer',
+        ports: ['CD/LINE ×4', 'PHONO ×4', 'DIGITAL ×4', 'PC用USB ×2'],
+        rb: 'DVSに対応。',
+        se: 'DVSは別ライセンス。',
+        diff: 'A9とほぼ同じつなぎ方。', uses: 'usb digital lan export hid dvs vinyl vinyldvs' },
+      { id: 'v10', name: 'DJM-V10', role: '6ch。大きめ', photo: 'photos/v10_angle.webp', rear: 'photos/v10_rear.webp', shape: 'mixer6',
+        ports: ['LINE ×6', 'PHONO ×4', 'DIGITAL ×6', 'PC用USB ×2', 'MIC ×2'],
+        rb: 'DVSに対応。',
+        se: 'DVSは別ライセンス。',
+        diff: '6chなので、機材をたくさんつなげる。', uses: 'usb digital lan export hid dvs vinyl vinyldvs' }
+    ]},
+    { kind: 'Sシリーズ', label: 'Sシリーズ（スクラッチ用の2ch）', models: [
+      { id: 's11', name: 'DJM-S11', role: 'スクラッチ用の最上位', photo: 'photos/s11_angle.webp', rear: 'photos/s11_rear.webp', shape: 'mixer2',
+        ports: ['LINE ×2', 'PHONO ×2', 'PC用USB ×2', 'USB-A ×2', 'MIC', 'AUX'],
+        rb: 'つなぐだけでDVSまで使える。',
+        se: 'つなぐだけでDVSまで使える。',
+        diff: '2chだけ。DIGITALの入口はない。PCを2台つなげる。', uses: 'usb lan export hid dvs vinyl vinyldvs' },
+      { id: 's9', name: 'DJM-S9', role: 'S11のひとつ前', photo: 'photos/s9_angle.webp', rear: 'photos/s9_rear.webp', shape: 'mixer2',
+        ports: ['CD/LINE ×2', 'PHONO ×2', 'PC用USB ×2', 'MIC', 'AUX'],
+        rb: '有料プラン（Core以上）で使える。',
+        se: 'つなぐだけでDVSまで使える。',
+        diff: '2chだけ。DIGITALの入口はない。', uses: 'usb lan export hid dvs vinyl vinyldvs' }
+    ]},
+    { kind: 'ターンテーブル', label: 'ターンテーブル', models: [
+      { id: 'plx1000', name: 'PLX-1000', role: 'Pioneer DJのターンテーブル', photo: 'photos/tt_angle.webp', rear: 'photos/plx1000_rear.webp', shape: 'tt',
+        ports: ['PHONO OUT（RCA）', 'SIGNAL GND'],
+        rb: 'そのまま鳴らすならソフトなし。制御盤でDVS。',
+        se: '同じ。制御盤でDVS。',
+        diff: 'レコードの配線図はこの機種。', uses: 'vinyl vinyldvs' },
+      { id: 'sl1200', name: 'SL-1200MK7', role: 'Technicsの定番', photo: 'photos/sl1200_angle.webp', rear: 'photos/sl1200_rear.webp', shape: 'tt',
+        ports: ['PHONO出力（RCA）', 'アース線'],
+        rb: 'そのまま鳴らすならソフトなし。制御盤でDVS。',
+        se: '同じ。制御盤でDVS。',
+        diff: 'つなぎ方はPLX-1000と同じ。', uses: 'vinyl vinyldvs' }
+    ]}
+  ];
+  const SHAPES = {
+    cdj: '<rect x="30" y="18" width="140" height="150" rx="6"/><rect x="48" y="28" width="104" height="34" rx="2"/><circle cx="100" cy="114" r="40"/><circle cx="100" cy="114" r="12"/><line x1="158" y1="80" x2="158" y2="150"/>',
+    mixer: '<rect x="44" y="12" width="112" height="160" rx="5"/>' + [62,84,106,128].map(x=>`<circle cx="${x+5}" cy="38" r="6"/><circle cx="${x+5}" cy="60" r="6"/><line x1="${x+5}" y1="92" x2="${x+5}" y2="138"/>`).join('') + '<line x1="82" y1="156" x2="118" y2="156"/>',
+    mixer6: '<rect x="26" y="12" width="148" height="160" rx="5"/>' + [40,62,84,106,128,150].map(x=>`<circle cx="${x+5}" cy="38" r="6"/><circle cx="${x+5}" cy="60" r="6"/><line x1="${x+5}" y1="92" x2="${x+5}" y2="138"/>`).join('') + '<line x1="82" y1="156" x2="118" y2="156"/>',
+    rx: '<rect x="8" y="40" width="184" height="104" rx="6"/><rect x="74" y="48" width="52" height="28" rx="2"/><circle cx="42" cy="104" r="26"/><circle cx="158" cy="104" r="26"/>' + [86,100,114].map(x=>`<line x1="${x}" y1="86" x2="${x}" y2="128"/>`).join(''),
+    mixer2: '<rect x="50" y="12" width="100" height="160" rx="5"/>' + [72,128].map(x=>`<circle cx="${x}" cy="36" r="6"/><circle cx="${x}" cy="58" r="6"/><line x1="${x}" y1="86" x2="${x}" y2="130"/>`).join('') + '<line x1="80" y1="154" x2="120" y2="154"/>',
+    rotary: '<rect x="30" y="12" width="140" height="160" rx="5"/>' + [52,84,116,148].map(x=>`<circle cx="${x}" cy="40" r="7"/><circle cx="${x}" cy="66" r="7"/><circle cx="${x}" cy="118" r="12"/>`).join(''),
+    tt: '<rect x="14" y="26" width="172" height="134" rx="6"/><circle cx="88" cy="93" r="54"/><circle cx="88" cy="93" r="6"/><line x1="160" y1="44" x2="138" y2="128"/><circle cx="160" cy="44" r="7"/>',
+    ddj: '<rect x="8" y="44" width="184" height="96" rx="6"/><circle cx="44" cy="96" r="28"/><circle cx="156" cy="96" r="28"/>' + [82,94,106,118].map(x=>`<line x1="${x}" y1="62" x2="${x}" y2="124"/>`).join('')
+  };
+  window.zFallback = (img, shape) => {
+    const box = img.parentNode; box.classList.add('is-line');
+    box.innerHTML = `<svg viewBox="0 0 200 184" class="z-shape" aria-hidden="true">${SHAPES[shape]}</svg><span class="z-shape-note">形のイメージ（写真ではありません）</span>`;
+  };
+  let zKind = 0, zModel = 0, zSide = 'front';
+  const ALL_FOR_Z = G.flatMap(g => g.items);
+  function zUses(ids) {
+    return '<span class="k-ul">使えるつなぎ方</span>' + ids.split(' ').map(id => {
+      const i = ALL_FOR_Z.findIndex(x => x.id === id);
+      return i < 0 ? '' : `<button type="button" class="k-u geo" data-jump="${id}" title="${ALL_FOR_Z[i].name}">${String(i + 1).padStart(2, '0')}</button>`;
+    }).join('');
+  }
+  function zRender(anim) {
+    const k = Z[zKind], m = k.models[zModel];
+    $('zKinds').innerHTML = Z.map((x, i) => `<button type="button" role="tab" class="z-kind" aria-selected="${i === zKind}" data-k="${i}">${x.kind}<sup class="cnt">${x.models.length}</sup></button>`).join('');
+    $('zModels').innerHTML = k.models.map((x, i) => `<button type="button" role="tab" class="z-model geo" aria-selected="${i === zModel}" data-m="${i}">${x.name}</button>`).join('');
+    const side = zSide === 'rear' && m.rear ? m.rear : m.photo;
+    const pic = m.photo
+      ? `<img class="zoomable" src="${side}" alt="${m.name}${zSide === 'rear' ? 'の背面' : ''}" onerror="zFallback(this,'${m.shape}')">`
+        + (m.rear ? `<div class="z-side" role="group" aria-label="表と裏"><button type="button" data-side="front" aria-pressed="${zSide !== 'rear'}">表</button><button type="button" data-side="rear" aria-pressed="${zSide === 'rear'}">裏</button></div>` : '')
+      : `<svg viewBox="0 0 200 184" class="z-shape" aria-hidden="true">${SHAPES[m.shape]}</svg><span class="z-shape-note">形のイメージ（写真ではありません）</span>`;
+    $('zCard').innerHTML = `
+      <div class="z-pic${m.photo ? '' : ' is-line'}${zSide === 'rear' ? ' is-rear' : ''}">${pic}</div>
+      <div class="z-body">
+        <p class="z-kindlabel">${k.label}</p>
+        <h3 class="z-name geo">${m.name}</h3>
+        <p class="z-role">${m.role}</p>
+        <div class="z-block"><h4>差し込み口</h4><ul class="z-ports">${m.ports.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div class="z-two">
+          <div class="z-block"><h4 class="geo">rekordbox</h4><p>${m.rb}</p></div>
+          <div class="z-block"><h4 class="geo">Serato DJ Pro</h4><p>${m.se}</p></div>
+        </div>
+        <div class="z-block z-diff"><h4>つなぎ方</h4><p>${m.diff}</p></div>
+      </div>`;
+    if (anim) { const c = $('zCard'); c.classList.remove('is-swap'); void c.offsetWidth; c.classList.add('is-swap'); }
+    zBind();
+  }
+  /* ブースの機材 → 機材とソフトの、その機種へ */
+  document.querySelectorAll('[data-zm]').forEach(btn => btn.addEventListener('click', () => {
+    const id = btn.dataset.zm, nav = document.querySelector('.site-nav');
+    let target = $('zCard');
+    if (id === 'soft') target = document.querySelector('.z-sw');
+    else Z.forEach((k, ki) => k.models.forEach((m, mi) => { if (m.id === id) { zKind = ki; zModel = mi; zSide = 'front'; } }));
+    if (id !== 'soft') zRender(true);
+    const top = target.getBoundingClientRect().top + scrollY - (nav ? nav.offsetHeight : 0) - (id === 'soft' ? 24 : 140);
+    window.scrollTo({ top, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+  }));
+
+  function zJump(id) {
+    const idx = all.findIndex(s => s.id === id);
+    if (idx >= 0) { show(idx, true); $('stage').scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  function zBind() {
+    $('zKinds').querySelectorAll('.z-kind').forEach(b => b.onclick = () => { zKind = +b.dataset.k; zModel = 0; zRender(true); });
+    $('zModels').querySelectorAll('.z-model').forEach(b => b.onclick = () => { zModel = +b.dataset.m; zRender(true); });
+    $('zCard').querySelectorAll('.k-u').forEach(b => b.onclick = () => zJump(b.dataset.jump));
+    $('zCard').querySelectorAll('.z-side button').forEach(b => b.onclick = () => { zSide = b.dataset.side; zRender(false); });
+  }
+  zRender(false);
+
+  /* 基礎：「使うつなぎ方」の番号を並べる */
+  const ALL_ITEMS = G.flatMap(g => g.items);
+  document.querySelectorAll('.k-uses[data-uses]').forEach(el => {
+    const ids = el.dataset.uses.split(' ');
+    el.innerHTML = '<span class="k-ul">使うつなぎ方</span>' + ids.map(id => {
+      const i = ALL_ITEMS.findIndex(x => x.id === id);
+      return i < 0 ? '' : `<button type="button" class="k-u geo" data-jump="${id}" title="${ALL_ITEMS[i].name}">${String(i + 1).padStart(2, '0')}</button>`;
+    }).join('');
+  });
+  document.querySelectorAll('.k-u[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = all.findIndex(s => s.id === btn.dataset.jump);
+      if (idx >= 0) {
+        show(idx, true);
+        $('stage').scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ==========================================================================
+     BUILD 4-COLUMN TYPOGRAPHIC INDEX & PROGRESS HAIRLINES
+     ========================================================================== */
+  $('pick').innerHTML = G.map(g => `
+    <section class="grp">
+      <div class="grp-head">
+        <h3>${g.g}<sup class="cnt">${g.items.length}</sup></h3>
+      </div>
+      <div class="grp-list">
+        ${g.items.map(i => {
+          const s = all.find(a => a.id === i.id);
+          const num = s.intro ? `i${s.introNo}` : pad2(s.no);
+          return `
+            <button class="pk" type="button" data-id="${i.id}" aria-pressed="false">
+              <span class="n">${num}</span>
+              <span class="t">${i.name}</span>
+              <span class="r">${i.r}</span>
+            </button>`;
+        }).join('')}
+      </div>
+    </section>
+  `).join('');
+
+  $('stepsRail').innerHTML = all.map((s, idx) => {
+    const gap = idx === INTRO_N ? '<span class="steps-gap" aria-hidden="true"></span>' : '';
+    const cls = s.intro ? 'step-seg intro-seg' : 'step-seg';
+    const label = s.intro ? `はじめに ${pad2(s.introNo)}/${pad2(INTRO_N)}: ${s.name}` : `${pad2(s.no)} / ${pad2(N)}: ${s.name}`;
+    return `${gap}<button class="${cls}" type="button" data-idx="${idx}" aria-label="${label}" title="${label}"></button>`;
+  }).join('');
+
+  /* ==========================================================================
+     QUIET ARCHITECTURAL WIRING OVERLAY ENGINE
+     ========================================================================== */
+  let cur = 0;
+  let firstRender = true;
+  let focusedStep = null;
+  let hoveredStep = null;
+
+  function ptsToPath(pts, yOff) {
+    const conv = pts.map(([x, y]) => [+(x * 0.8).toFixed(1), +((y - yOff) * 0.8).toFixed(1)]);
+    let d = `M ${conv[0][0]} ${conv[0][1]}`;
+    let len = 0;
+    for (let i = 1; i < conv.length; i++) {
+      len += Math.hypot(conv[i][0] - conv[i - 1][0], conv[i][1] - conv[i - 1][1]);
+      d += ` L ${conv[i][0]} ${conv[i][1]}`;
+    }
+    const rev = [...conv].reverse();
+    let dRev = `M ${rev[0][0]} ${rev[0][1]}`;
+    for (let i = 1; i < rev.length; i++) {
+      dRev += ` L ${rev[i][0]} ${rev[i][1]}`;
+    }
+    return { d, dRev, len: Math.max(10, Math.round(len)) };
+  }
+
+  function renderOverlay(targetSvg, imgKey, animateDraw) {
+    const ov = OVERLAYS[imgKey];
+    if (!ov) {
+      targetSvg.innerHTML = '';
+      return;
+    }
+
+    const reduced = isReducedMotion();
+    const doAnim = animateDraw && !reduced;
+    targetSvg.setAttribute('viewBox', `0 0 ${ov.w} ${ov.h}`);
+
+    let html = '';
+
+    if (ov.kind === 'intro') {
+      if (ov.boxes) {
+        ov.boxes.forEach(bx => {
+          const x = +(bx.x * 0.8).toFixed(1);
+          const y = +((bx.y - ov.yOff) * 0.8).toFixed(1);
+          const w = +(bx.w * 0.8).toFixed(1);
+          const h = +(bx.h * 0.8).toFixed(1);
+          const col = SIG[bx.k].color;
+          html += `
+            <g class="intro-spot" data-step="${bx.step}">
+              <rect x="${x}" y="${y}" width="${w}" height="${h}"
+                fill="${col}" fill-opacity="0.04"
+                stroke="${col}" stroke-width="2.4" stroke-dasharray="8 8" stroke-opacity="0.72"/>
+            </g>
+          `;
+        });
+      }
+
+      ov.spots.forEach((sp, idx) => {
+        const cx = +(sp.x * 0.8).toFixed(1);
+        const cy = +((sp.y - ov.yOff) * 0.8).toFixed(1);
+        const r = +(sp.r * 0.8).toFixed(1);
+        const col = SIG[sp.k].color;
+        const delay = (idx % 4) * 0.5;
+        html += `
+          <g class="intro-spot" data-step="${sp.step}">
+            ${!reduced ? `<circle class="intro-ring-pulse" cx="${cx}" cy="${cy}" r="${r + 3}" fill="none" stroke="${col}" stroke-width="2.5" style="animation-delay:${delay}s"/>` : ''}
+            <circle cx="${cx}" cy="${cy}" r="${r + 1.5}" fill="${col}" fill-opacity="0.08" stroke="${col}" stroke-width="2.8"/>
+          </g>
+        `;
+      });
+
+      targetSvg.innerHTML = html;
+      applyStepFocusToSvg(targetSvg);
+      return;
+    }
+
+    const stepNumbers = [...new Set(ov.routes.map(r => r.step))].sort((a, b) => a - b);
+
+    stepNumbers.forEach((st, stIdx) => {
+      const routes = ov.routes.filter(r => r.step === st);
+      const nodes = (ov.nodes || []).filter(n => n.step === st);
+      const stepDelay = doAnim ? stIdx * 0.45 : 0;
+
+      html += `<g class="wire-group" data-step="${st}">`;
+
+      routes.forEach(rt => {
+        const { d, dRev, len } = ptsToPath(rt.p, ov.yOff);
+        const sig = SIG[rt.k];
+        const drawDur = Math.max(0.38, Math.min(0.68, len / 1050));
+        const flowDelay = doAnim ? (stepDelay + drawDur * 0.8).toFixed(2) : '0';
+        const isGnd = rt.k === 'gnd';
+
+        /* Wide invisible hit target for easy clicking */
+        html += `<path d="${d}" fill="none" stroke="transparent" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+        /* Soft subtle band visible only when this step is focused */
+        html += `<path class="wire-focus-track" d="${d}" fill="none"
+          stroke="${sig.color}" stroke-width="${isGnd ? 11 : 15}"
+          stroke-linecap="round" stroke-linejoin="round"/>`;
+
+        /* Clean architectural wire drawn in ①→②→③ sequence */
+        html += `<path class="${doAnim ? 'wire-draw' : ''}" d="${d}" fill="none"
+          stroke="${sig.color}" stroke-width="${isGnd ? 3.5 : 5.5}" stroke-opacity="${isGnd ? 0.65 : 0.86}"
+          stroke-linecap="round" stroke-linejoin="round"
+          style="--len:${len};--dur:${drawDur.toFixed(2)}s;--delay:${stepDelay.toFixed(2)}s"/>`;
+
+        if (!isGnd && !reduced) {
+          /* Subtle moving light-paper pulse along the wire */
+          html += `<path class="wire-flow-fwd" d="${d}" fill="none"
+            stroke="#F8F8F5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"
+            style="--flow-delay:${flowDelay}s"/>`;
+
+          /* Calm traveling dot(s) — crisp paper-white center + mineral ink rim */
+          const travelDur = Math.max(1.8, Math.min(3.2, len / 250)).toFixed(2);
+          const countDots = len > 650 ? 2 : 1;
+          for (let di = 0; di < countDots; di++) {
+            const beginSec = (Number(flowDelay) + (di * Number(travelDur)) / countDots).toFixed(2);
+            html += `
+              <circle r="5.5" fill="#F8F8F5" stroke="${sig.color}" stroke-width="2.8">
+                <animateMotion dur="${travelDur}s" begin="${beginSec}s" repeatCount="indefinite" path="${d}"/>
+              </circle>
+            `;
+          }
+
+          /* Bidirectional / return signal (LAN or DVS audio return) */
+          if (rt.b) {
+            const revSig = SIG[rt.revK || rt.k];
+            const revDur = Math.max(1.9, Math.min(3.4, len / 235)).toFixed(2);
+            const revBegin = (Number(flowDelay) + 0.65).toFixed(2);
+            html += `<path class="wire-flow-rev" d="${d}" fill="none"
+              stroke="#F8F8F5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+              style="--flow-delay:${flowDelay}s"/>`;
+            html += `
+              <circle r="5.5" fill="#F8F8F5" stroke="${revSig.color}" stroke-width="2.8">
+                <animateMotion dur="${revDur}s" begin="${revBegin}s" repeatCount="indefinite" path="${dRev}"/>
+              </circle>
+            `;
+          }
+        }
+      });
+
+      /* Port ring markers */
+      nodes.forEach((nd, nIdx) => {
+        const cx = +(nd.x * 0.8).toFixed(1);
+        const cy = +((nd.y - ov.yOff) * 0.8).toFixed(1);
+        const r = +(nd.r * 0.8).toFixed(1);
+        const sig = SIG[nd.k];
+        const popDelay = doAnim ? (stepDelay + (nIdx === 0 ? 0.04 : 0.4)).toFixed(2) : '0';
+
+        html += `
+          <g class="node-badge" style="--delay:${popDelay}s">
+            ${!reduced ? `<circle class="node-ripple" cx="${cx}" cy="${cy}" r="${r + 2}" fill="none" stroke="${sig.color}" stroke-width="2.2" style="animation-delay:${(stIdx * 0.45).toFixed(2)}s"/>` : ''}
+            <circle cx="${cx}" cy="${cy}" r="${r + 1}" fill="none" stroke="${sig.color}" stroke-width="3"/>
+          </g>
+        `;
+      });
+
+      html += `</g>`;
+    });
+
+    targetSvg.innerHTML = html;
+    applyStepFocusToSvg(targetSvg);
+  }
+
+  function getActiveStep() {
+    return hoveredStep !== null ? hoveredStep : focusedStep;
+  }
+
+  function applyStepFocusToSvg(svgEl) {
+    const active = getActiveStep();
+    svgEl.querySelectorAll('.wire-group, .intro-spot').forEach(g => {
+      const st = Number(g.dataset.step);
+      g.classList.toggle('is-focus', active !== null && st === active);
+      g.classList.toggle('is-dim', active !== null && st !== active);
+    });
+  }
+
+  function syncStepUI() {
+    const active = getActiveStep();
+    applyStepFocusToSvg($('figSvg'));
+    applyStepFocusToSvg($('lbSvg'));
+
+    document.querySelectorAll('.step-card').forEach(btn => {
+      const st = Number(btn.dataset.step);
+      btn.setAttribute('aria-pressed', String(focusedStep === st));
+      btn.style.opacity = (active !== null && st !== active) ? '0.45' : '1';
+    });
+
+    const resetBtn = $('stepResetBtn');
+    if (resetBtn) {
+      resetBtn.hidden = focusedStep === null;
+    }
+  }
+
+  function renderLegend(imgKey) {
+    const ov = OVERLAYS[imgKey];
+    const legendEl = $('sigLegend');
+    const tipEl = $('figTip');
+    if (!ov) {
+      legendEl.innerHTML = '';
+      return;
+    }
+
+    const kinds = new Set();
+    if (ov.routes) {
+      ov.routes.forEach(r => {
+        kinds.add(r.k);
+        if (r.revK) kinds.add(r.revK);
+      });
+    } else if (ov.spots) {
+      ov.spots.forEach(s => kinds.add(s.k));
+    }
+
+    legendEl.innerHTML = [...kinds].map(k => `
+      <span class="sig-item" style="--sc:${SIG[k].color}">
+        <span class="sig-swatch" aria-hidden="true"></span>
+        <span>${SIG[k].label}</span>
+      </span>
+    `).join('');
+
+    tipEl.textContent = ov.kind === 'intro'
+      ? '右の項目を押すと場所が強調されます'
+      : '手順や線を押すと、そこだけ強調されます';
+  }
+
+  /* ==========================================================================
+     MAIN STAGE RENDERER
+     ========================================================================== */
+  function triggerAnim(el) {
+    if (isReducedMotion()) return;
+    el.classList.remove('is-swap');
+    void el.offsetWidth;
+    el.classList.add('is-swap');
+  }
+
+  function show(n, push) {
+    cur = (n + all.length) % all.length;
+    const s = all[cur];
+    focusedStep = null;
+    hoveredStep = null;
+    hideTermPop();
+
+    const imgEl = $('img');
+    imgEl.src = `img/${s.img}.jpg`;
+    imgEl.alt = `${s.name}の配線図`;
+
+    /* Control bar: zero-padded 01 / 08 and no duplicate "はじめに" */
+    const posEl = $('pos');
+    const catEl = $('catBadge');
+    if (s.intro) {
+      posEl.className = 'bar-pos is-intro';
+      posEl.innerHTML = `はじめに <i>${pad2(s.introNo)} / ${pad2(INTRO_N)}</i>`;
+      catEl.hidden = true;
+    } else {
+      posEl.className = 'bar-pos';
+      posEl.innerHTML = `${pad2(s.no)} <i>/ ${pad2(N)}</i>`;
+      catEl.hidden = false;
+      catEl.textContent = s.g;
+    }
+
+    $('name').textContent = s.name;
+    $('figLabel').textContent = s.intro
+      ? `はじめに ${pad2(s.introNo)} / ${pad2(INTRO_N)}`
+      : `${pad2(s.no)} / ${pad2(N)}`;
+    $('lb').textContent = s.r;
+    $('replayBtn').hidden = s.intro;
+
+    /* Lightbox sync */
+    $('lbImg').src = `img/${s.img}.jpg`;
+    $('lbImg').alt = `${s.name}の配線図`;
+    $('lbTitle').textContent = s.intro
+      ? `はじめに ${pad2(s.introNo)}/${pad2(INTRO_N)} — ${s.name}`
+      : `${pad2(s.no)} / ${pad2(N)} — ${s.name}`;
+    $('lbRoute').textContent = s.r;
+
+    /* Monochrome hairline status strip */
+    const t = [];
+    if (s.sub) {
+      t.push(`<span class="tag mode geo">${markupTerms(s.sub)}</span>`);
+    }
+    if (false && s.pc !== undefined) {
+      t.push(
+        s.pc
+          ? `<span class="tag on">PCいる</span>`
+          : `<span class="tag">PCいらない</span>`
+      );
+    }
+    if (false && s.input) {
+      t.push(`<span class="tag input-tag"><em>A9の入力：</em><strong class="geo">${markupTerms(s.input)}</strong></span>`);
+    }
+    const SWTAG = { usb: 'rekordbox', digital: 'rekordbox', lan: 'rekordbox', export: 'rekordbox', hid: 'rekordbox・Serato', dvs: 'rekordbox・Serato', vinyl: 'ソフトなし', vinyldvs: 'rekordbox・Serato' };
+    if (SWTAG[s.id]) t.push(`<span class="tag sw-tag"><em>ソフト：</em><strong class="geo">${SWTAG[s.id]}</strong></span>`);
+    $('tags').innerHTML = t.join('');
+    renderLesson(s);
+
+    if (s.when) {
+      $('whenBox').hidden = false;
+      $('whenText').innerHTML = markupTerms(s.when);
+      $('barWhen').textContent = s.when.replace(/。$/, '');
+    } else {
+      $('barWhen').textContent = '';
+      $('whenBox').hidden = true;
+    }
+
+    const stepsHtml = (s.steps || []).map((st, idx) => `
+      <div role="button" tabindex="0" class="step-card" data-step="${idx + 1}" aria-pressed="false" style="--sc:${SIG[st.k].color}">
+        <span class="step-badge">${st.no}</span>
+        <span class="step-body">
+          <span class="step-main">${markupTerms(st.main)}</span>
+          <span class="step-sub">${markupTerms(st.sub)}</span>
+        </span>
+      </div>
+    `).join('');
+
+    if (s.how) {
+      $('info').innerHTML = `
+        <div class="spec-block">
+          <dt>
+            <span><span class="ln geo">2</span>手順<small class="dt-note">押すと図の線が光ります</small></span>
+            <span class="step-btns"><button type="button" class="step-reset-btn" id="stepResetBtn" hidden>すべて表示</button></span>
+          </dt>
+          <dd class="step-list" id="stepList">${stepsHtml}</dd>
+        </div>
+        <div class="spec-block spec-need">
+          <dt><span>いるもの</span></dt>
+          <dd><ul class="need-list">${s.need.map(x => `<li><span>${markupTerms(x)}</span></li>`).join('')}</ul></dd>
+        </div>
+      `;
+    } else {
+      $('info').innerHTML = `
+        <div class="spec-block">
+          <dt>
+            <span>見るところ（押すと図が強調されます）</span>
+            <span class="step-btns"><button type="button" class="step-reset-btn" id="stepResetBtn" hidden>すべて表示</button></span>
+          </dt>
+          <dd class="step-list" id="stepList">${stepsHtml}</dd>
+        </div>
+        ${s.info.map(([a, b]) => `
+          <div class="spec-block">
+            <dt><span>${a}</span></dt>
+            <dd class="how-box">${markupTerms(b)}</dd>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    for (const b of document.querySelectorAll('#pick .pk')) {
+      b.setAttribute('aria-pressed', String(b.dataset.id === s.id));
+    }
+    for (const seg of document.querySelectorAll('#stepsRail .step-seg')) {
+      seg.classList.toggle('active', Number(seg.dataset.idx) === cur);
+    }
+
+    renderOverlay($('figSvg'), s.img, true);
+    renderOverlay($('lbSvg'), s.img, false);
+    renderLegend(s.img);
+
+    if (!firstRender) {
+      triggerAnim($('figWrap'));
+      triggerAnim($('memo'));
+    }
+    firstRender = false;
+
+    if (push && location.hash !== '#' + s.id) {
+      history.replaceState(null, '', '#' + s.id);
+    }
+  }
+
+  function fromHash() {
+    const i = all.findIndex(s => '#' + s.id === location.hash);
+    show(i < 0 ? 2 : i, false); /* Default to 01/08 USBメモリーで再生 unless hash specified */
+  }
+
+  /* ==========================================================================
+     INTERACTIVE STEP <-> DIAGRAM LINKING
+     ========================================================================== */
+  $('info').addEventListener('click', e => {
+    if (e.target.closest('.term')) return;
+    if (e.target.closest('#stepResetBtn')) {
+      focusedStep = null;
+      hoveredStep = null;
+      syncStepUI();
+      return;
+    }
+    const card = e.target.closest('.step-card');
+    if (card) {
+      const st = Number(card.dataset.step);
+      focusedStep = focusedStep === st ? null : st;
+      syncStepUI();
+    }
+  });
+
+  $('info').addEventListener('keydown', e => {
+    if (e.target.closest('.term')) return;
+    const card = e.target.closest('.step-card');
+    if (card && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      const st = Number(card.dataset.step);
+      focusedStep = focusedStep === st ? null : st;
+      syncStepUI();
+    }
+  });
+
+  $('info').addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch') return;
+    const card = e.target.closest('.step-card');
+    if (card) {
+      hoveredStep = Number(card.dataset.step);
+      syncStepUI();
+    }
+  });
+
+  $('info').addEventListener('pointerout', e => {
+    if (e.pointerType === 'touch') return;
+    const card = e.target.closest('.step-card');
+    if (card && !card.contains(e.relatedTarget)) {
+      hoveredStep = null;
+      syncStepUI();
+    }
+  });
+
+  $('figSvg').addEventListener('click', e => {
+    const grp = e.target.closest('.wire-group, .intro-spot');
+    if (grp) {
+      e.stopPropagation();
+      const st = Number(grp.dataset.step);
+      focusedStep = focusedStep === st ? null : st;
+      syncStepUI();
+    } else if (focusedStep !== null) {
+      focusedStep = null;
+      syncStepUI();
+    }
+  });
+
+  $('figSvg').addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch') return;
+    const grp = e.target.closest('.wire-group, .intro-spot');
+    if (grp) {
+      hoveredStep = Number(grp.dataset.step);
+      syncStepUI();
+    }
+  });
+
+  $('figSvg').addEventListener('pointerout', e => {
+    if (e.pointerType === 'touch') return;
+    const grp = e.target.closest('.wire-group, .intro-spot');
+    if (grp && !grp.contains(e.relatedTarget)) {
+      hoveredStep = null;
+      syncStepUI();
+    }
+  });
+
+  $('replayBtn').addEventListener('click', () => {
+    focusedStep = null;
+    hoveredStep = null;
+    syncStepUI();
+    renderOverlay($('figSvg'), all[cur].img, true);
+  });
+
+  /* ==========================================================================
+     GLOSSARY POPOVER LOGIC
+     ========================================================================== */
+  const termPop = $('termPop');
+  let openTermEl = null;
+  let termPinned = false;
+  let hideTimer = null;
+
+  function showTermPop(el, pin) {
+    const data = GLOSSARY[el.dataset.term];
+    if (!data) return;
+
+    clearTimeout(hideTimer);
+    if (openTermEl && openTermEl !== el) {
+      openTermEl.classList.remove('is-open');
+    }
+
+    openTermEl = el;
+    termPinned = Boolean(pin);
+    el.classList.add('is-open');
+
+    $('termPopTitle').textContent = data.title;
+    $('termPopRead').textContent = data.read;
+    $('termPopBody').textContent = data.desc;
+
+    termPop.hidden = false;
+
+    const r = el.getBoundingClientRect();
+    const popRect = termPop.getBoundingClientRect();
+    const pad = 12;
+
+    let left = r.left + r.width / 2 - popRect.width / 2;
+    left = Math.max(pad, Math.min(window.innerWidth - popRect.width - pad, left));
+
+    let top = r.top - popRect.height - 10;
+    if (top < pad) top = r.bottom + 10;
+    if (top + popRect.height > window.innerHeight - pad) {
+      top = Math.max(pad, window.innerHeight - popRect.height - pad);
+    }
+
+    termPop.style.left = `${Math.round(left)}px`;
+    termPop.style.top = `${Math.round(top)}px`;
+  }
+
+  function hideTermPop() {
+    clearTimeout(hideTimer);
+    if (openTermEl) {
+      openTermEl.classList.remove('is-open');
+      openTermEl = null;
+    }
+    termPinned = false;
+    termPop.hidden = true;
+  }
+
+  document.addEventListener('click', e => {
+    const term = e.target.closest('.term');
+    if (term) {
+      e.stopPropagation();
+      if (openTermEl === term && termPinned) hideTermPop();
+      else showTermPop(term, true);
+      return;
+    }
+    if (!e.target.closest('#termPop')) hideTermPop();
+  });
+
+  document.addEventListener('pointerover', e => {
+    if (e.pointerType === 'touch') return;
+    const term = e.target.closest('.term');
+    if (term && !termPinned) showTermPop(term, false);
+  });
+
+  document.addEventListener('pointerout', e => {
+    if (e.pointerType === 'touch') return;
+    const term = e.target.closest('.term');
+    if (term && !termPinned) {
+      hideTimer = setTimeout(() => {
+        if (!termPinned) hideTermPop();
+      }, 140);
+    }
+  });
+
+  termPop.addEventListener('pointerenter', () => clearTimeout(hideTimer));
+  termPop.addEventListener('pointerleave', () => {
+    if (!termPinned) hideTimer = setTimeout(hideTermPop, 120);
+  });
+
+  window.addEventListener('scroll', () => {
+    if (!termPop.hidden) hideTermPop();
+  }, { passive: true });
+
+  /* ==========================================================================
+     NAVIGATION & LIGHTBOX CONTROLS
+     ========================================================================== */
+  $('pick').addEventListener('click', e => {
+    const b = e.target.closest('.pk');
+    if (b) show(all.findIndex(s => s.id === b.dataset.id), true);
+  });
+
+  $('stepsRail').addEventListener('click', e => {
+    const seg = e.target.closest('.step-seg');
+    if (seg) show(Number(seg.dataset.idx), true);
+  });
+
+  /* OSIA 2026-12-11: 下で説明を読んでから←→を押したら、新しい図の頭まで戻す */
+  function navTo(n) {
+    show(n, true);
+    const st = $('stage');
+    const navH = window.innerWidth <= 560 ? 56 : 64;
+    const r = st.getBoundingClientRect();
+    if (r.top < navH - 2 && r.bottom > navH) {
+      window.scrollTo({ top: st.getBoundingClientRect().top + window.scrollY - navH, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+    }
+  }
+  $('prev').onclick = () => navTo(cur - 1);
+  $('next').onclick = () => navTo(cur + 1);
+
+  const lbModal = $('lbModal');
+  function openLb() {
+    renderOverlay($('lbSvg'), all[cur].img, false);
+    lbModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    lbModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  $('zoomBtn').onclick = openLb;
+  $('lbClose').onclick = closeLb;
+  lbModal.addEventListener('click', e => {
+    if (e.target === lbModal || e.target === $('lbBody')) closeLb();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (!termPop.hidden) { hideTermPop(); return; }
+      if (lbModal.classList.contains('open')) { closeLb(); return; }
+      if (focusedStep !== null) { focusedStep = null; syncStepUI(); return; }
+    }
+    if (e.key === 'ArrowLeft') navTo(cur - 1);
+    if (e.key === 'ArrowRight') navTo(cur + 1);
+  });
+
+  window.addEventListener('hashchange', fromHash);
+
+  /* Preload all 10 diagrams */
+  all.forEach(s => {
+    const p = new Image();
+    p.src = `img/${s.img}.jpg`;
+  });
+
+  fromHash();
+}
+</script>
+</body>
+</html>

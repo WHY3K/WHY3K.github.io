@@ -21,7 +21,7 @@
    version.txt（キャッシュしない小さなファイル）と見比べて、古ければ最新を取り直す。
    入場の白幕が出ている間に済むので画面のちらつきにはならない。 */
 (function () {
-  var V = '20261003a'; /* ← 中身を更新したら version.txt と一緒にここも変える */
+  var V = '20261211a'; /* ← 中身を更新したら version.txt と一緒にここも変える */
   /* 取り直した直後のURLは綺麗に戻す（表示だけ。取得済みの中身はそのまま） */
   if (/[?&]v=/.test(location.search)) {
     try { history.replaceState(null, '', location.pathname); } catch (_) {}
@@ -827,7 +827,7 @@ if (!document.documentElement.classList.contains('backnav')) document.documentEl
       border: 1px solid var(--line);
     }
     .links::before {
-      content: "contents — 12 entries"; /* 索引の行数を手で書いている。行を足したらここも数え直す */
+      content: "contents — 13 entries"; /* 索引の行数を手で書いている。行を足したらここも数え直す */
       display: block;
       flex: 0 0 auto;              /* 見出しは縮めない */
       font-family: var(--mono);
@@ -842,8 +842,8 @@ if (!document.documentElement.classList.contains('backnav')) document.documentEl
        275px の内訳＝パネルの上端 96px ＋ 見出しと余白 59px ＋ 右下の LIGHT/GLOW ボタンの
        ぶん 112px ＋ すき間 8px。12 は索引の行数（行を足したらここも数え直す）。
        これで一番下の行がボタンと重ならない */
-    .link { height: auto; flex: 1 1 0; min-height: min(50px, calc((100dvh - 275px) / 12)); max-height: 74px; font-size: 17.5px; }
-    .link.primary { height: auto; flex: 1 1 0; min-height: min(50px, calc((100dvh - 275px) / 12)); max-height: 74px; font-size: 19px; }
+    .link { height: auto; flex: 1 1 0; min-height: min(50px, calc((100dvh - 275px) / 13)); max-height: 74px; font-size: 17.5px; }
+    .link.primary { height: auto; flex: 1 1 0; min-height: min(50px, calc((100dvh - 275px) / 13)); max-height: 74px; font-size: 19px; }
 
     .ticker {
       display: block;
@@ -1866,6 +1866,9 @@ phase ...... hold</div>
     <!-- 音楽タイピング（自作ゲーム・審査を通った問題だけを入れた版を Cloudflare Pages で公開中。
          審査が進んだら 公開する.command を走らせれば中身が入れ替わる） -->
     <a class="link primary" href="https://music-typing-tk.pages.dev/"><span class="idx">12</span> 音楽タイピング <span class="lead"></span><span class="mk">→</span></a>
+
+    <!-- DJのつなぎ方（CDJ・ミキサー・ターンテーブルの配線ガイド・/dj/ に同じリポジトリで公開） -->
+    <a class="link primary" href="/dj/"><span class="idx">13</span> DJのつなぎ方 <span class="lead"></span><span class="mk">→</span></a>
   </nav>
 </main>
 
@@ -2168,7 +2171,7 @@ document.addEventListener('touchstart', function () {}, { passive: true });
     }, tGo);
   }
   /* 出発の演出を付けるリンク。RoomTone・音楽タイピング（外のサイト）も索引の仲間なので同じ演出にそろえる */
-  document.querySelectorAll('a[href^="https://why3k.github.io/why3k-plugins"], a[href^="/themes/"], a[href^="/tools/"], a[href^="https://room-db-tk.pages.dev"], a[href^="https://music-typing-tk.pages.dev"]').forEach(function (a) {
+  document.querySelectorAll('a[href^="https://why3k.github.io/why3k-plugins"], a[href^="/themes/"], a[href^="/tools/"], a[href^="https://room-db-tk.pages.dev"], a[href^="https://music-typing-tk.pages.dev"], a[href^="/dj/"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (reduce) return;
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
