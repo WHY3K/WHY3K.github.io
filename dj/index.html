@@ -602,8 +602,10 @@ button:hover .long-arrow svg {
   animation: quietDrift 52s linear infinite;
 }
 
-.strip-band:hover .marquee {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .strip-band:hover .marquee {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes quietDrift {
@@ -2753,6 +2755,17 @@ img.zoomable { cursor: zoom-in; }
 .mx .wiring-sec .stage.st-in .step-list > :nth-child(4) { --d: 1.31s; }
 .mx .wiring-sec .stage.st-in .spec-need { --d: 1.35s; }
 .mx .wiring-sec .stage.st-in .quiz-open { --d: 1.5s; }
+
+/* スマホ・タブレット：確かめようはボタンで開く */
+@media (max-width: 1080px) {
+  .wiring-sec .memo .quiz-open { display: block; grid-column: 1 / -1 !important; width: 100%; margin: 20px 0 0; padding: 14px 16px; border: 1px solid var(--ink); background: var(--ink); color: #F1F2ED; font-size: 15px; letter-spacing: .06em; cursor: pointer; }
+  .wiring-sec .memo .quiz-open:active { transform: translateY(1px); }
+  .wiring-sec .memo .quiz-open[hidden], .wiring-sec .stage.quiz-on .memo .quiz-open { display: none; }
+  .wiring-sec .stage:not(.quiz-on) .memo .quiz { display: none; }
+  .wiring-sec .stage.quiz-on .memo .quiz { width: auto; }
+  .wiring-sec .memo .quiz .quiz-head { display: flex; justify-content: space-between; align-items: center; }
+  .wiring-sec .quiz-close { display: inline-block; border: 1px solid var(--rule-strong); background: transparent; padding: 8px 14px; font-size: 13px; color: var(--ink); cursor: pointer; }
+}
 </style>
 </head>
 <body>
@@ -3869,10 +3882,19 @@ img.zoomable { cursor: zoom-in; }
         <p class="qz-r" aria-live="polite"></p>
       </div>`).join('');
   }
-  $('quizOpen').addEventListener('click', () => $('stage').classList.add('quiz-on'));
+  const narrowMQ = window.matchMedia('(max-width: 1080px)');
+  const navOff = () => (document.querySelector('.site-nav') || { offsetHeight: 0 }).offsetHeight + 12;
+  $('quizOpen').addEventListener('click', () => {
+    $('stage').classList.add('quiz-on');
+    if (narrowMQ.matches) requestAnimationFrame(() => window.scrollTo({ top: $('quiz').getBoundingClientRect().top + scrollY - navOff(), behavior: isReducedMotion() ? 'auto' : 'smooth' }));
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') $('stage').classList.remove('quiz-on'); });
   $('quiz').addEventListener('click', e => {
-    if (e.target.closest('.quiz-close')) { $('stage').classList.remove('quiz-on'); return; }
+    if (e.target.closest('.quiz-close')) {
+      $('stage').classList.remove('quiz-on');
+      if (narrowMQ.matches) window.scrollTo({ top: $('quizOpen').getBoundingClientRect().top + scrollY - window.innerHeight / 2, behavior: 'auto' });
+      return;
+    }
     const b = e.target.closest('.qz-o'); if (!b) return;
     const box = b.closest('.qz'), ok = b.dataset.v === box.dataset.a;
     box.querySelectorAll('.qz-o').forEach(o => { o.classList.remove('is-ok', 'is-ng'); });
@@ -3896,12 +3918,26 @@ img.zoomable { cursor: zoom-in; }
     $('zvClose').onclick = close;
     document.addEventListener('keydown', e => { if (!zv.hidden && e.key === 'Escape') close(); });
     const pts = new Map(); let pinch = null;
-    st.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z }; drag = null; moved = true; } }, true);
+    st.addEventListener('pointerdown', e => {
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pts.size === 2) {
+        const [a, b] = [...pts.values()], r = im.getBoundingClientRect();
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        const cx = r.left + r.width / 2 - x, cy = r.top + r.height / 2 - y; /* 動かす前の写真の中心 */
+        pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z0: z, cx, cy, qx: (mx - cx - x) / z, qy: (my - cy - y) / z }; /* 指の間が写真のどこか */
+        drag = null; moved = true; im.style.transition = 'none';
+      }
+    }, true);
     st.addEventListener('pointermove', e => {
       if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
-      if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; z = Math.min(5, Math.max(1, pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); if (z === 1) { x = 0; y = 0; } apply(); e.stopImmediatePropagation(); }
+      if (pinch && pts.size === 2) {
+        const [a, b] = [...pts.values()], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        z = Math.min(5, Math.max(1, pinch.z0 * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d));
+        if (z === 1) { x = 0; y = 0; } else { x = mx - pinch.cx - z * pinch.qx; y = my - pinch.cy - z * pinch.qy; }
+        apply(); e.stopImmediatePropagation();
+      }
     }, true);
-    const endPt = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; };
+    const endPt = e => { pts.delete(e.pointerId); if (pts.size < 2 && pinch) { pinch = null; im.style.transition = ''; } };
     st.addEventListener('pointerup', endPt); st.addEventListener('pointercancel', endPt);
     st.addEventListener('pointerdown', e => { if (pinch) return; drag = { sx: e.clientX, sy: e.clientY, x, y, onImg: e.target === im }; moved = false; try { st.setPointerCapture(e.pointerId); } catch (_) {} });
     st.addEventListener('pointermove', e => {
