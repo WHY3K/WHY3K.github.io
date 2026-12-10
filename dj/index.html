@@ -2352,7 +2352,7 @@ button:hover .long-arrow svg {
 @media (max-width: 780px) {
   .k-panel { grid-template-columns: minmax(0, 1fr); }
   .k-panel.is-rev .k-photo { order: 0; }
-  .k-photo { position: static; }
+  .k-photo { position: relative; top: auto; }
   .k-h small { margin-left: 0; width: 100%; }
 }
 @media (max-width: 560px) {
@@ -2547,7 +2547,6 @@ img.zoomable { cursor: zoom-in; }
 .z-pic.is-rear img { padding: 6% 0; }
 .k-photo::after, .z-pic::after { content: "押すと拡大"; position: absolute; left: 12px; bottom: 10px; font-size: 11px; color: var(--ink-muted); pointer-events: none; }
 .z-pic.is-line::after { content: none; }
-.k-photo { position: relative; }
 
 /* 番号ボタンはなし */
 .k-uses { display: none !important; }
@@ -2674,7 +2673,7 @@ img.zoomable { cursor: zoom-in; }
 .intro-mark { display: grid; justify-items: center; gap: 18px; }
 .intro-wire { width: min(320px, 70vw); height: auto; overflow: visible; }
 .iw-port { stroke: #161A14; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity .45s var(--ease), transform .6s var(--ease); }
-.iw-line { stroke: #161A14; stroke-width: 1.4; stroke-dasharray: 262; stroke-dashoffset: 262; transition: stroke-dashoffset .8s cubic-bezier(.65, 0, .35, 1) .35s; }
+.iw-line { stroke: #161A14; stroke-width: 1; stroke-dasharray: 320; stroke-dashoffset: 320; transition: stroke-dashoffset .8s cubic-bezier(.65, 0, .35, 1) .35s; }
 .iw-dot { fill: #D68C5A; opacity: 0; }
 .intro.intro-go .iw-port { opacity: 1; transform: scale(1); }
 .intro.intro-go .iw-b { transition-delay: .12s; }
@@ -2729,16 +2728,38 @@ img.zoomable { cursor: zoom-in; }
   .lb-stage img { max-width: none; max-height: none; width: 240vw; height: auto; }
   .lb-body { display: flex; align-items: center; }
 }
+
+/* ==========================================================================
+   「ここで学ぶ」：スクロールで入ったときの動き
+   ========================================================================== */
+.mx .wiring-sec .stage .lesson-top,
+.mx .wiring-sec .stage .bar { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease), transform .9s var(--ease); }
+.mx .wiring-sec .stage .bar { transition-delay: .12s; }
+.mx .wiring-sec .stage.st-in .lesson-top,
+.mx .wiring-sec .stage.st-in .bar { opacity: 1; transform: none; }
+.mx .wiring-sec .stage:not(.st-done) .fig-card { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s cubic-bezier(.7, 0, .2, 1) .3s; }
+.mx .wiring-sec .stage.st-in:not(.st-done) .fig-card { clip-path: inset(0 0 0 0); }
+.mx .wiring-sec .stage:not(.st-done) .fig-wrap { transform: scale(1.06); transition: transform 1.6s var(--ease) .3s; }
+.mx .wiring-sec .stage.st-in .fig-wrap { transform: none; }
+.mx .wiring-sec .stage:not(.st-in) .lesson-bar > span { width: 0 !important; }
+.mx .wiring-sec .lesson-bar > span { transition: width 1.2s var(--ease) .5s; }
+.mx .wiring-sec .stage:not(.st-done) :is(#tags, .when-box, .step-card, .spec-need, .quiz-open, .step-list > *) { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease) var(--d, 0s), transform .8s var(--ease) var(--d, 0s); }
+.mx .wiring-sec .stage.st-in:not(.st-done) :is(#tags, .when-box, .step-card, .spec-need, .quiz-open, .step-list > *) { opacity: 1; transform: none; }
+.mx .wiring-sec .stage.st-in #tags { --d: .7s; }
+.mx .wiring-sec .stage.st-in .when-box { --d: .8s; }
+.mx .wiring-sec .stage.st-in .step-list > :nth-child(1) { --d: .95s; }
+.mx .wiring-sec .stage.st-in .step-list > :nth-child(2) { --d: 1.07s; }
+.mx .wiring-sec .stage.st-in .step-list > :nth-child(3) { --d: 1.19s; }
+.mx .wiring-sec .stage.st-in .step-list > :nth-child(4) { --d: 1.31s; }
+.mx .wiring-sec .stage.st-in .spec-need { --d: 1.35s; }
+.mx .wiring-sec .stage.st-in .quiz-open { --d: 1.5s; }
 </style>
 </head>
 <body>
 <div class="intro-veil" id="introVeil" aria-hidden="true">
   <div class="intro-mark">
     <svg class="intro-wire" viewBox="0 0 320 40" fill="none">
-      <circle class="iw-port iw-a" cx="20" cy="20" r="9"/>
-      <circle class="iw-port iw-b" cx="300" cy="20" r="9"/>
-      <path class="iw-line" d="M29 20 H291"/>
-      <circle class="iw-dot" r="3.5" cx="29" cy="20"/>
+      <path class="iw-line" d="M0 20 H320"/>
     </svg>
     <p class="intro-title"><span>DJ</span><span>の</span><span>つ</span><span>な</span><span>ぎ</span><span>方</span></p>
     <p class="intro-sub geo">CDJ · MIXER · TURNTABLE</p>
@@ -4539,6 +4560,23 @@ img.zoomable { cursor: zoom-in; }
     syncStepUI();
     renderOverlay($('figSvg'), all[cur].img, true);
   });
+  /* 「ここで学ぶ」に入ったら：枠が開き、線が引かれ、手順が順に出る */
+  (() => {
+    const stage = $('stage');
+    if (!document.documentElement.classList.contains('mx') || !('IntersectionObserver' in window)) { stage.classList.add('st-in', 'st-done'); return; }
+    const io = new IntersectionObserver(ents => {
+      if (!ents.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      stage.classList.add('st-in');
+      const dc = $('doneCount'), to = Number(dc.textContent) || 0, t0 = performance.now();
+      const tick = t => { const k = Math.min(1, (t - t0 - 500) / 900); dc.textContent = Math.max(0, Math.round(to * (k < 0 ? 0 : 1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+      setTimeout(() => renderOverlay($('figSvg'), all[cur].img, true), 650);
+      setTimeout(() => stage.classList.add('st-done'), 2300);
+    }, { threshold: 0.18 });
+    io.observe(stage);
+  })();
+
 
   /* ==========================================================================
      GLOSSARY POPOVER LOGIC
