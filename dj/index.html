@@ -8,6 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Noto+Sans+JP:wght@300;400;500&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    try {
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('djIntro')) {
+        document.documentElement.classList.add('intro');
+      }
+    } catch (e) {}
+  })();
+</script>
 <style>
 /* ==========================================================================
    DESIGN TOKENS — Quiet Architectural Editorial
@@ -2655,9 +2664,86 @@ img.zoomable { cursor: zoom-in; }
 .unofficial { margin: 14px 0 0; font-size: 11.5px; line-height: 1.7; color: rgba(241,242,237,.55); }
 .built-by a { text-decoration: none; }
 .built-by a:hover b { opacity: .7; }
+
+/* ==========================================================================
+   立ち上がり（はじめて開いたときだけ）
+   ========================================================================== */
+.intro-veil { display: none; }
+.intro .intro-veil { display: grid; place-items: center; position: fixed; inset: 0; z-index: 300; background: #F1F2ED; color: #161A14; clip-path: inset(0 0 0 0); transition: clip-path 1.05s cubic-bezier(.76, 0, .24, 1); cursor: pointer; }
+.intro.intro-out .intro-veil { clip-path: inset(0 0 100% 0); }
+.intro-mark { display: grid; justify-items: center; gap: 18px; }
+.intro-wire { width: min(320px, 70vw); height: auto; overflow: visible; }
+.iw-port { stroke: #161A14; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(.4); transition: opacity .45s var(--ease), transform .6s var(--ease); }
+.iw-line { stroke: #161A14; stroke-width: 1.4; stroke-dasharray: 262; stroke-dashoffset: 262; transition: stroke-dashoffset .8s cubic-bezier(.65, 0, .35, 1) .35s; }
+.iw-dot { fill: #D68C5A; opacity: 0; }
+.intro.intro-go .iw-port { opacity: 1; transform: scale(1); }
+.intro.intro-go .iw-b { transition-delay: .12s; }
+.intro.intro-go .iw-line { stroke-dashoffset: 0; }
+.intro.intro-go .iw-dot { animation: iwDot .8s cubic-bezier(.65, 0, .35, 1) .35s forwards; }
+@keyframes iwDot { 0% { opacity: 1; transform: translateX(0); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateX(262px); } }
+.intro.intro-go .iw-a, .intro.intro-go .iw-b { animation: iwPort .5s var(--ease) 1.1s; }
+@keyframes iwPort { 50% { fill: #D68C5A; stroke: #D68C5A; } }
+.intro-title { margin: 0; display: flex; font-family: "Noto Sans JP", sans-serif; font-weight: 300; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: .12em; }
+.intro-title span { display: inline-block; opacity: 0; transform: translateY(.5em); transition: opacity .6s var(--ease), transform .7s var(--ease); }
+.intro.intro-go .intro-title span { opacity: 1; transform: none; }
+.intro-title span:nth-child(1) { transition-delay: .55s; } .intro-title span:nth-child(2) { transition-delay: .61s; }
+.intro-title span:nth-child(3) { transition-delay: .67s; } .intro-title span:nth-child(4) { transition-delay: .73s; }
+.intro-title span:nth-child(5) { transition-delay: .79s; } .intro-title span:nth-child(6) { transition-delay: .85s; }
+.intro-sub { margin: 0; font-size: 11px; letter-spacing: .3em; color: #888C84; opacity: 0; transition: opacity .8s var(--ease) 1s; }
+.intro.intro-go .intro-sub { opacity: 1; }
+.intro body { overflow: hidden; }
+
+/* 幕が上がったあとの最初の画面 */
+.intro .site-nav { transform: translateY(-100%); opacity: 0; }
+.intro .hero-stage { opacity: 0; transform: scale(1.12); }
+.intro .hero-kicker-line { width: 0; }
+.intro .hero-kicker span:last-child, .intro .hero-lead, .intro .hero-cta, .intro .hero-foot { opacity: 0; transform: translateY(16px); }
+.intro .hero h1 .h1c { display: inline-block; opacity: 0; transform: translateY(.6em); }
+.intro.intro-hero .site-nav { transform: none; opacity: 1; transition: transform 1s var(--ease) .9s, opacity 1s var(--ease) .9s; }
+.intro.intro-hero .hero-stage { opacity: 1; transform: none; transition: opacity 1.4s var(--ease) .15s, transform 2.4s var(--ease) .15s; }
+.intro.intro-hero .hero-kicker-line { width: 34px; transition: width .9s var(--ease) .45s; }
+.intro.intro-hero .hero-kicker span:last-child { opacity: 1; transform: none; transition: opacity .8s var(--ease) .6s, transform .8s var(--ease) .6s; }
+.intro.intro-hero .hero h1 .h1c { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .9s var(--ease); transition-delay: calc(.55s + var(--i) * 60ms); }
+.intro.intro-hero .hero-lead { opacity: 1; transform: none; transition: opacity .9s var(--ease) 1.05s, transform .9s var(--ease) 1.05s; }
+.intro.intro-hero .hero-cta { opacity: 1; transform: none; transition: opacity .9s var(--ease) 1.2s, transform .9s var(--ease) 1.2s; }
+.intro.intro-hero .hero-foot { opacity: 1; transform: none; transition: opacity .9s var(--ease) 1.35s, transform .9s var(--ease) 1.35s; }
+
+/* ==========================================================================
+   スマホ
+   ========================================================================== */
+.lb-hint { display: none; }
+.k-photo::after { left: auto; right: 12px; }
+@media (max-width: 700px) {
+  .hero-slide-btn { padding: 10px 8px; min-width: 40px; }
+  .fig-btn { padding: 10px 8px; min-height: 40px; min-width: 40px; justify-content: center; }
+  .nav-links a { padding-top: 8px; padding-bottom: 8px; }
+  .wiring-sec .fig-canvas { cursor: zoom-in; position: relative; }
+  .wiring-sec .fig-canvas::after { content: "押すと拡大"; position: absolute; right: 6px; bottom: 6px; padding: 2px 8px; font-size: 11px; color: var(--ink-sub); background: rgba(251,251,248,.9); pointer-events: none; }
+  .wiring-sec .fig-tip { display: none; }
+  .lb-modal { background: #161A14; padding: 14px 0 18px; }
+  .lb-top { padding: 0 14px; margin-bottom: 6px; }
+  .lb-hint { display: block; margin: 0 0 8px; padding: 0 14px; font-size: 12px; color: rgba(241,242,237,.6); }
+  .lb-body { display: block; overflow: auto; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y pinch-zoom; }
+  .lb-stage { flex: none; max-width: none; max-height: none; width: max-content; margin: auto 0; }
+  .lb-stage-inner { width: max-content; }
+  .lb-stage img { max-width: none; max-height: none; width: 240vw; height: auto; }
+  .lb-body { display: flex; align-items: center; }
+}
 </style>
 </head>
 <body>
+<div class="intro-veil" id="introVeil" aria-hidden="true">
+  <div class="intro-mark">
+    <svg class="intro-wire" viewBox="0 0 320 40" fill="none">
+      <circle class="iw-port iw-a" cx="20" cy="20" r="9"/>
+      <circle class="iw-port iw-b" cx="300" cy="20" r="9"/>
+      <path class="iw-line" d="M29 20 H291"/>
+      <circle class="iw-dot" r="3.5" cx="29" cy="20"/>
+    </svg>
+    <p class="intro-title"><span>DJ</span><span>の</span><span>つ</span><span>な</span><span>ぎ</span><span>方</span></p>
+    <p class="intro-sub geo">CDJ · MIXER · TURNTABLE</p>
+  </div>
+</div>
 
 <!-- MINIMAL TOP NAVIGATION -->
 <nav class="site-nav" id="siteNav" aria-label="ページ内ナビゲーション">
@@ -3148,6 +3234,7 @@ img.zoomable { cursor: zoom-in; }
     </div>
     <button class="lb-close" id="lbClose" type="button" aria-label="閉じる">閉じる (Esc)</button>
   </div>
+  <p class="lb-hint">左右にスクロールして見る</p>
   <div class="lb-body" id="lbBody">
     <div class="lb-stage">
       <div class="lb-stage-inner">
@@ -3185,6 +3272,31 @@ img.zoomable { cursor: zoom-in; }
   window.addEventListener('scroll', syncNavBar, { passive: true });
   syncNavBar();
 
+
+  /* 立ち上がり：つなぐ → 幕が上がる → 最初の画面が出る */
+  (() => {
+    const root = document.documentElement;
+    if (!root.classList.contains('intro')) return;
+    const h1 = document.querySelector('.hero h1');
+    if (h1) h1.innerHTML = [...h1.textContent].map((c, i) => `<span class="h1c" style="--i:${i}">${c}</span>`).join('');
+    let done = false;
+    const finish = () => {
+      if (done) return; done = true;
+      root.classList.add('intro-out', 'intro-hero');
+      try { sessionStorage.setItem('djIntro', '1'); } catch (e) {}
+      setTimeout(() => {
+        root.classList.remove('intro', 'intro-go', 'intro-out', 'intro-hero');
+        const v = $('introVeil'); if (v) v.remove();
+      }, 2800);
+    };
+    const start = () => {
+      requestAnimationFrame(() => root.classList.add('intro-go'));
+      setTimeout(finish, 1850);
+    };
+    $('introVeil').addEventListener('click', finish);
+    document.addEventListener('keydown', finish, { once: true });
+    (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]) : Promise.resolve()).then(start);
+  })();
   const revealEls = [...document.querySelectorAll('.sr')];
   /* 並んだものに順番の番号をつける */
   if (!isReducedMotion()) {
@@ -3697,7 +3809,8 @@ img.zoomable { cursor: zoom-in; }
      ========================================================================== */
   document.querySelectorAll('[data-go]').forEach(btn => {
     btn.addEventListener('click', () => {
-      $(btn.dataset.go).scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      const t = $(btn.dataset.go);
+      if (t) t.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
     });
   });
   document.querySelectorAll('[data-jump]').forEach(btn => {
@@ -3761,7 +3874,15 @@ img.zoomable { cursor: zoom-in; }
     });
     $('zvClose').onclick = close;
     document.addEventListener('keydown', e => { if (!zv.hidden && e.key === 'Escape') close(); });
-    st.addEventListener('pointerdown', e => { drag = { sx: e.clientX, sy: e.clientY, x, y, onImg: e.target === im }; moved = false; try { st.setPointerCapture(e.pointerId); } catch (_) {} });
+    const pts = new Map(); let pinch = null;
+    st.addEventListener('pointerdown', e => { pts.set(e.pointerId, [e.clientX, e.clientY]); if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z }; drag = null; moved = true; } }, true);
+    st.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; z = Math.min(5, Math.max(1, pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); if (z === 1) { x = 0; y = 0; } apply(); e.stopImmediatePropagation(); }
+    }, true);
+    const endPt = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; };
+    st.addEventListener('pointerup', endPt); st.addEventListener('pointercancel', endPt);
+    st.addEventListener('pointerdown', e => { if (pinch) return; drag = { sx: e.clientX, sy: e.clientY, x, y, onImg: e.target === im }; moved = false; try { st.setPointerCapture(e.pointerId); } catch (_) {} });
     st.addEventListener('pointermove', e => {
       if (!drag || z === 1) return;
       const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
@@ -4540,12 +4661,17 @@ img.zoomable { cursor: zoom-in; }
     renderOverlay($('lbSvg'), all[cur].img, false);
     lbModal.classList.add('open');
     document.body.style.overflow = 'hidden';
+    if (phoneMQ.matches) requestAnimationFrame(() => { const b = $('lbBody'); b.scrollLeft = (b.scrollWidth - b.clientWidth) / 2; });
   }
   function closeLb() {
     lbModal.classList.remove('open');
     document.body.style.overflow = '';
   }
   $('zoomBtn').onclick = openLb;
+  const phoneMQ = window.matchMedia('(max-width: 700px)');
+  const syncLbClose = () => { $('lbClose').textContent = phoneMQ.matches ? '閉じる' : '閉じる (Esc)'; };
+  syncLbClose(); phoneMQ.addEventListener('change', syncLbClose);
+  $('figCanvas').addEventListener('click', e => { if (phoneMQ.matches) { e.stopPropagation(); openLb(); } }, true);
   $('lbClose').onclick = closeLb;
   lbModal.addEventListener('click', e => {
     if (e.target === lbModal || e.target === $('lbBody')) closeLb();
