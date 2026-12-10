@@ -21,7 +21,7 @@
    version.txt（キャッシュしない小さなファイル）と見比べて、古ければ最新を取り直す。
    入場の白幕が出ている間に済むので画面のちらつきにはならない。 */
 (function () {
-  var V = '20261211b'; /* ← 中身を更新したら version.txt と一緒にここも変える */
+  var V = '20261211c'; /* ← 中身を更新したら version.txt と一緒にここも変える */
   /* 取り直した直後のURLは綺麗に戻す（表示だけ。取得済みの中身はそのまま） */
   if (/[?&]v=/.test(location.search)) {
     try { history.replaceState(null, '', location.pathname); } catch (_) {}
@@ -2215,7 +2215,8 @@ document.addEventListener('touchstart', function () {}, { passive: true });
   var lastScroll = -9999;
 
   // スクロール中はパララックスの書き込みを止める（カクつき対策）
-  window.addEventListener('scroll', function () { lastScroll = performance.now(); }, { passive: true });
+  // スマホは窓ではなく .scroller の中が動く。scroll は泡立たないので capture で拾う（以前は PC にしか効いていなかった）
+  window.addEventListener('scroll', function () { lastScroll = performance.now(); }, { passive: true, capture: true });
 
   window.addEventListener('pointermove', function (e) {
     tX = e.clientX / window.innerWidth  - 0.5;
@@ -2605,6 +2606,11 @@ async function start() {
   let last = t0, morph = 0, spin = 0, spinV = 0, sySmooth = null;
   const vis = 2 * 10 * Math.tan((35 * Math.PI) / 360);
   const lerp = (a, b, t) => a + (b - a) * t;
+  const scEl = document.querySelector(".scroller");
+  let scOverflowOk = null;
+  const scRecheck = () => { scOverflowOk = null; };
+  addEventListener("resize", scRecheck);
+  new MutationObserver(scRecheck).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   const frame = (now) => {
     requestAnimationFrame(frame);
     if (document.hidden) return;
@@ -2617,8 +2623,10 @@ async function start() {
     const fr = fig.getBoundingClientRect(), pr = photo.getBoundingClientRect(), pf = prof.getBoundingClientRect();
     // アーティスト欄が画面に入ってくる量で、輪 → 植物
     // ページが短く、欄は画面の中ほどまで上がってこない。スクロールの割合で決め、一番下で植物が完成する
-    const sc = document.querySelector(".scroller");
-    const mobileScroll = sc && sc.scrollHeight > sc.clientHeight + 1 && getComputedStyle(sc).overflowY !== "visible" && getComputedStyle(sc).overflowY !== "clip";
+    const sc = scEl;
+    // overflow の判定は毎フレーム聞かず、幅が変わったときと html の class が変わったとき（backnav）だけ聞き直す（スマホのスクロールを軽く）
+    if (scOverflowOk === null) { const oy = sc ? getComputedStyle(sc).overflowY : "visible"; scOverflowOk = oy !== "visible" && oy !== "clip"; }
+    const mobileScroll = sc && sc.scrollHeight > sc.clientHeight + 1 && scOverflowOk;
     const sy = mobileScroll ? sc.scrollTop : scrollY;
     const smax = Math.max(1, mobileScroll ? sc.scrollHeight - sc.clientHeight : document.documentElement.scrollHeight - H);
     // 粒子演出試作と同じ感触：スクロール量そのものを Lenis と同じ割合でならし、粒はならした位置に付いてくる（行き過ぎない）
