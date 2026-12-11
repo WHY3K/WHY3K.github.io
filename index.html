@@ -21,7 +21,7 @@
    version.txt（キャッシュしない小さなファイル）と見比べて、古ければ最新を取り直す。
    入場の白幕が出ている間に済むので画面のちらつきにはならない。 */
 (function () {
-  var V = '20261211c'; /* ← 中身を更新したら version.txt と一緒にここも変える */
+  var V = '20261211d'; /* ← 中身を更新したら version.txt と一緒にここも変える */
   /* 取り直した直後のURLは綺麗に戻す（表示だけ。取得済みの中身はそのまま） */
   if (/[?&]v=/.test(location.search)) {
     try { history.replaceState(null, '', location.pathname); } catch (_) {}
@@ -2291,13 +2291,13 @@ const gauss = () => { let u = 0; while (!u) u = R(); return Math.sqrt(-2 * Math.
 function orbitShape() {
   const pts = [], S = 1 / 112;
   const rings = [[244, 66, -14, 1], [154, 46, 26, .7], [188, 30, 8, .55], [212, 114, -38, .7], [124, 90, 52, .45], [252, 92, -60, .45], [272, 46, 18, .4]];
-  for (const [rx, ry, deg, w] of rings) {
+  for (const [ri, [rx, ry, deg, w]] of rings.entries()) {
     const tilt = Math.acos(Math.min(1, ry / rx)), rz = (deg * Math.PI) / 180;
     for (let i = 0, n = Math.round(2400 * w); i < n; i++) {
       const a = R() * TAU;
       const x = Math.cos(a) * rx * S, y0 = Math.sin(a) * rx * S;
       const y = y0 * Math.cos(tilt), z = y0 * Math.sin(tilt);
-      pts.push([x * Math.cos(rz) - y * Math.sin(rz) + gauss() * .012, x * Math.sin(rz) + y * Math.cos(rz) + gauss() * .012, z + gauss() * .012]);
+      pts.push([x * Math.cos(rz) - y * Math.sin(rz) + gauss() * .012, x * Math.sin(rz) + y * Math.cos(rz) + gauss() * .012, z + gauss() * .012, ri]);
     }
   }
   for (const [r, gap] of [[168, 11], [228, 14]]) {
@@ -2348,20 +2348,28 @@ function plantShape() {
   const sc = 3.9 / (maxY - minY), cx = (minX + maxX) / 2;
   return pts.map(([x, y, z]) => [(x - cx) * sc, (y - minY) * sc - 1.95, z * sc]);
 }
-const pick = (src) => {
+const pick = (src, ringOut) => {
   const out = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) { const p = src[(R() * src.length) | 0]; out.set(p, i * 3); }
+  for (let i = 0; i < N; i++) {
+    const p = src[(R() * src.length) | 0];
+    out[i * 3] = p[0]; out[i * 3 + 1] = p[1]; out[i * 3 + 2] = p[2];
+    if (ringOut) ringOut[i] = p.length > 3 ? RING_SPIN[p[3]] : 0;
+  }
   return out;
 };
+/* 楕円の輪ごとに自分で回る速さ（ラジアン/秒・正と負で向きが逆）。読み込み待ちの輪（loaderCore の RINGS の5つ目）と同じ値。
+   点の輪と縦の線は回さない */
+const RING_SPIN = [.9, -1.3, .7, -.5, 1.6, -1.1, .4];
 
 const vertexShader = `
-  attribute vec3 aB; attribute vec3 aC; attribute vec3 aD; attribute vec3 aCol; attribute vec3 aGlowCol; attribute vec4 aRand;
-  uniform float uTime, uMorph, uIntro, uPx, uSize, uMotion, uSpin, uScatter, uGrow;
+  attribute vec3 aB; attribute vec3 aC; attribute vec3 aD; attribute vec3 aCol; attribute vec3 aGlowCol; attribute vec4 aRand; attribute float aRingV;
+  uniform float uTime, uMorph, uIntro, uPx, uSize, uMotion, uSpin, uScatter, uGrow, uRingA;
   uniform vec2 uRes, uWaveO;
   uniform float uWaveR, uGlowIn, uGlowOut, uWaveOn;
   varying vec3 vCol; varying vec3 vGlowCol; varying float vAlpha; varying float vBurst; varying float vTw; varying float vGlow;
   float e3(float x) { return x < .5 ? 4. * x * x * x : 1. - pow(-2. * x + 2., 3.) / 2.; }
   vec3 rotY(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z); }
+  vec3 rotZ(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x - s * p.y, s * p.x + c * p.y, p.z); }
   vec3 flow(vec3 p, float t) {
     return vec3(sin(p.y * 1.7 + t * .9 + aRand.z * 6.2831) + sin(p.z * 2.3 - t * .7),
                 sin(p.z * 1.9 + t * 1.1 + aRand.z * 3.1) + sin(p.x * 1.3 + t * .5),
@@ -2369,7 +2377,8 @@ const vertexShader = `
   }
   void main() {
     float t = uTime * uMotion;
-    vec3 orbit = rotY(aB, t * .12 + uSpin);
+    // 楕円は1本ずつ自分の向き・速さで回り（待ち画面と同じ回り方）、そのうえで全体がゆっくり回る
+    vec3 orbit = rotY(rotZ(aB, aRingV * uRingA), t * .12 + uSpin);
     vec3 plant = rotY(aC, sin(t * .3) * .1);
     plant.x += sin(t * .9 + aC.y * 1.8) * .025 * (aC.y + 1.95) * uMotion;
     // スクロールの最初から少しずつほどける：輪 → 散った粒の雲 → 木が下から伸びて集める（uScatter / uGrow はスクロール量そのもの）
@@ -2477,13 +2486,15 @@ async function start() {
     glowCol.set(gk < .5 ? [.86, .89, 1] : gk < .72 ? [.52, .82, 1] : gk < .92 ? iri[(R() * iri.length) | 0].map((v) => Math.min(1, v * 1.15)) : [.76, .66, 1], i * 3);
   }
   await tick();
-  const aB = pick(orbitShape());
+  const ringV = new Float32Array(N);
+  const aB = pick(orbitShape(), ringV);
   await tick();
   const aC = pick(plantShape());
   window.W3KLoad?.stage?.("shapes");
   await tick();
   geo.setAttribute("position", new THREE.BufferAttribute(aB.slice(), 3));
   geo.setAttribute("aB", new THREE.BufferAttribute(aB, 3));
+  geo.setAttribute("aRingV", new THREE.BufferAttribute(ringV, 1));
   geo.setAttribute("aC", new THREE.BufferAttribute(aC, 3));
   geo.setAttribute("aD", new THREE.BufferAttribute(dust, 3));
   geo.setAttribute("aRand", new THREE.BufferAttribute(rand, 4));
@@ -2492,7 +2503,7 @@ async function start() {
   geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 50);
   const uniforms = {
     uTime: { value: 0 }, uMorph: { value: 0 }, uIntro: { value: REDUCED ? 1 : 0 }, uPx: { value: px },
-    uSize: { value: MOBILE ? 10 : 11 }, uMotion: { value: REDUCED ? 0 : 1 }, uSpin: { value: 0 }, uScatter: { value: 0 }, uGrow: { value: 0 },
+    uSize: { value: MOBILE ? 10 : 11 }, uMotion: { value: REDUCED ? 0 : 1 }, uSpin: { value: 0 }, uScatter: { value: 0 }, uGrow: { value: 0 }, uRingA: { value: 0 },
     uDense: { value: MOBILE ? 2.2 : 1 },
     uRes: { value: new THREE.Vector2(innerWidth, innerHeight) }, uWaveO: { value: new THREE.Vector2() },
     uWaveR: { value: 0 }, uGlowIn: { value: 0 }, uGlowOut: { value: 0 }, uWaveOn: { value: 0 },
@@ -2602,7 +2613,7 @@ async function start() {
   });
 
   const t0 = performance.now();
-  let introT0 = t0;
+  let introT0 = t0, ringT0 = t0;
   let last = t0, morph = 0, spin = 0, spinV = 0, sySmooth = null;
   const vis = 2 * 10 * Math.tan((35 * Math.PI) / 360);
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -2659,6 +2670,8 @@ async function start() {
     uniforms.uGrow.value = grow;
     uniforms.uTime.value = (now - t0) / 1000;
     if (!REDUCED) uniforms.uIntro.value = clamp01((now - introT0 - 200) / 2600);
+    // 輪ごとの回転：止まった状態から約1秒かけて速さに乗る（待ち画面は元の向きで止まって引き継ぐので、角度が飛ばない）
+    { const rt = Math.max(0, (now - ringT0) / 1000), tau = 1.2; uniforms.uRingA.value = REDUCED ? 0 : rt - tau * (1 - Math.exp(-rt / tau)); }
     // 飛び込み演出のあいだは、図の輪と一緒に回転を上げる
     if (document.body.classList.contains("depart")) spinV += dt * 26; else spinV *= Math.exp(-dt * 1.5);
     spin += spinV * dt;
@@ -2683,6 +2696,7 @@ async function start() {
   if (L && !L.done) L.onReveal = (info) => {
     revealed = true;
     const now = performance.now();
+    ringT0 = now;
     if (info.shown) {
       introT0 = now - 200 - info.intro * 2600;
       spin = info.angle - ((now - t0) / 1000) * .12 * uniforms.uMotion.value;
