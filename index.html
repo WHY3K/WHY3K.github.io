@@ -21,7 +21,7 @@
    version.txt（キャッシュしない小さなファイル）と見比べて、古ければ最新を取り直す。
    入場の白幕が出ている間に済むので画面のちらつきにはならない。 */
 (function () {
-  var V = '20261211h'; /* ← 中身を更新したら version.txt と一緒にここも変える */
+  var V = '20270101a'; /* ← 中身を更新したら version.txt と一緒にここも変える */
   /* 取り直した直後のURLは綺麗に戻す（表示だけ。取得済みの中身はそのまま） */
   if (/[?&]v=/.test(location.search)) {
     try { history.replaceState(null, '', location.pathname); } catch (_) {}
@@ -1522,7 +1522,7 @@ window.W3KLoad = (function () {
     <button class="hb" id="histFwd" aria-label="次のページへ" disabled>→</button>
   </span>
   <a class="active" href="/"><span class="no">01</span>Home</a>
-  <a href="https://why3k.github.io/why3k-plugins/?t=20260709z"><span class="no">02</span>Plugins</a>
+  <a href="https://why3k.github.io/why3k-plugins/?t=20270101a"><span class="no">02</span>Plugins</a>
   <a href="/themes/"><span class="no">03</span>Themes</a>
   <a class="soon" href="#" aria-disabled="true"><span class="no">04</span>Music<span class="soonmk">SOON</span></a>
   <a class="soon" href="#" aria-disabled="true"><span class="no">05</span>Store<span class="soonmk">SOON</span></a>
@@ -1848,7 +1848,7 @@ phase ...... hold</div>
     <a class="link soon" href="#" aria-disabled="true"><span class="idx">06</span> YouTube <span class="lead"></span><span class="mk">SOON</span></a>
 
     <!-- PLUGINS（稼働中） -->
-    <a class="link primary" href="https://why3k.github.io/why3k-plugins/?t=20260709z">
+    <a class="link primary" href="https://why3k.github.io/why3k-plugins/?t=20270101a">
       <span class="idx">07</span> WHY3K PLUGINS <span class="lead"></span><span class="mk">→</span>
     </a>
 
@@ -1894,7 +1894,7 @@ phase ...... hold</div>
 
 <footer>
   <!-- QR（柄として。読み取るとPLUGINSへ） -->
-  <a class="qr hide-m" href="https://why3k.github.io/why3k-plugins/?t=20260709z" aria-label="WHY3K PLUGINS">
+  <a class="qr hide-m" href="https://why3k.github.io/why3k-plugins/?t=20270101a" aria-label="WHY3K PLUGINS">
     <img src="assets/qr.svg" alt="QR — WHY3K PLUGINS">
     <small>SCAN</small>
   </a>
